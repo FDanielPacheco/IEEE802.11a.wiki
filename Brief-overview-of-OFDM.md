@@ -1,5 +1,3 @@
-## Brief overview of OFDM
-
 Orthogonal Frequency-Division Multiplexing (OFDM) is a digital 
 multicarrier modulation technique that divides a high-rate data 
 stream into multiple lower-rate substreams transmitted simultaneously 
@@ -97,11 +95,3 @@ by the receiver's matched filter (or equivalently, by the FFT operation)
 that processes one OFDM symbol at a time. Proper time synchronization 
 ensures that the window boundaries align with the transmitted symbol, 
 preserving subcarrier orthogonality.
-
-## Frame Detection
-
-### Autocorrelation
-
-### Matched Filtering
-
-## Frame Decoding
