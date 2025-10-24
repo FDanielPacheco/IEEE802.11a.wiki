@@ -1,45 +1,61 @@
 # Wiki of IEEE 802.11a OFDM receiver based on GNURadio.
 
-This wiki will provide an overview of each block used on the 
-GNURadio module provided in the source files of this repository.
+This Wiki provides an overview of each signal processing block 
+used in the GNU Radio module implemented in this repository. It 
+also includes a brief theoretical background on the OFDM technique
+used in the IEEE 802.11a standard.
 
 ## Brief overview of OFDM
 
 Orthogonal Frequency-Division Multiplexing (OFDM) is a digital 
-encoding technique of frequency multiplexing that separates a high-rate 
-data stream into multiple lower-rate data streams across the spectrum
-using unique orthogonal subcarriers. 
-This essentially transforms a frequency-selective wideband channel 
-into multiple non-selective narrowband channels.
+multicarrier modulation technique that divides a high-rate data 
+stream into multiple lower-rate substreams transmitted simultaneously 
+over a set of orthogonal subcarriers. This approach converts a 
+frequency-selective wideband channel into multiple flat-fading 
+narrowband channels, simplifying equalization and improving 
+robustness to multipath effects.
 
 ### Real-Life Problems Solved
 
-The main problem OFDM was designed to solve is Inter-Symbol 
-Interference (ISI) caused by multipath propagation.
-The multipath in wireless communication exists because a radiated
-signal by an antenna, independently of its radiation shape, will
-suffer from reflections and scattering on environment objects
-which leads to multiple paths before reaching the receiver antenna. 
-These different paths have varying lengths, meaning the delayed 
-versions of the signal arrive at the receiver at slightly different 
-times. This effect is called the delay spread, and introduces the 
-phenomena of a time variant channel.
+The primary issue addressed by OFDM is Inter-Symbol 
+Interference (ISI), which arises from multipath propagation.
+In wireless environments, transmitted signals encounter 
+reflections, diffractions, and scatterings caused by objects 
+in the surroundings. As a result, multiple delayed copies of 
+the same signal arrive at the receiver. The differences in 
+propagation paths cause delay spread, which leads to 
+overlapping symbols and, consequently, ISI.
 
-When the delay spread is significant (i.e., longer than the symbol duration), 
-the energy from one transmitted symbol enters into the time window 
-of the next symbol, causing ISI and making it difficult for the 
-receiver to distinguish between consecutive symbols.
+When the channel’s delay spread exceeds the symbol duration, 
+the receiver struggles to correctly distinguish consecutive symbols.
+OFDM mitigates this by extending the symbol duration: since data 
+is transmitted in parallel over many subcarriers, each subcarrier
+operates at a lower data rate, effectively increasing the symbol
+time relative to the channel delay spread.
 
-The OFDM significantly increases the symbol duration by dividing the data rate 
-across many subcarriers. By making the symbol duration much longer than the 
-channel's delay spread, OFDM effectively mitigates or eliminates ISI.
-In reality, a OFDM symbol also includes a cyclic prefix (i.e., an additional
-overhead) to improve even more the ISI at the cost of increasing effective 
-total symbol time. 
+To further reduce ISI, each OFDM symbol includes a cyclic prefix
+(CP), a guard interval created by copying the end of the symbol 
+to its beginning. This introduces some redundancy, but it allows 
+the receiver to handle multipath reflections more effectively, 
+ensuring the orthogonality of subcarriers is preserved.
 
-### Why OFDM Came to Be a Good Solution
+### Why OFDM Is an Effective Solution
 
+For a narrowband signal, the channel frequency response is approximately
+flat, meaning all frequency components experience similar attenuation. 
+However, for wideband signals, the channel response varies across the 
+spectrum, leading to frequency-selective fading and signal distortion.
 
+OFDM overcomes this issue by splitting the wideband channel into multiple 
+narrowband subchannels, each modulated by an independent subcarrier. Since 
+each subcarrier experiences a nearly flat channel response, simpler 
+equalization can be applied per subcarrier at the receiver.
+
+Another advantage of OFDM is its flexibility with modulation schemes. 
+Traditional modulations such as M-ary Amplitude Shift Keying (MASK), 
+Frequency Shift Keying (MFSK), Phase Shift Keying (MPSK), or Quadrature 
+Amplitude Modulation (QAM) can be independently applied to each subcarrier, 
+allowing adaptive modulation based on channel conditions.
 
 ## Frame Detection
 
