@@ -57,6 +57,54 @@ Frequency Shift Keying (MFSK), Phase Shift Keying (MPSK), or Quadrature
 Amplitude Modulation (QAM) can be independently applied to each subcarrier, 
 allowing adaptive modulation based on channel conditions.
 
+### OFDM Waveform
+
+Each subcarrier can be described as:
+
+```math
+s(t) = A(t) \, \exp \Big( j \, \omega \, t + j \, \phi(t) \Big)
+```
+Where $A_c(t)$ and $\phi_c(t)$ represent the amplitude and phase of 
+the signal, respectively, which remain constant over the symbol 
+duration $T_s$. Since an OFDM symbol consists of $N$ orthogonal subcarriers, 
+the total signal can be expressed as:
+
+```math
+s_s(t) = \sum^{N-1}_{n=0} A_n(t) \, \exp \Big[ j \, ( \omega_0 + n \, \Delta\omega ) \, t + j \, \phi_n(t)  \Big]
+```
+
+Sampling this signal at period $T$ (with $T_s = N T$) gives:
+
+```math
+s_s[k] = s_s(k \, T) = \sum^{N-1}_{n=0} A_n \, \exp \Big[ j \, ( \omega_0 + n \, \Delta\omega ) \, k \, T + j \, \phi_n  \Big] 
+```
+
+By choosing the subcarrier spacing as 
+$\Delta\omega = \frac{2\pi}{T_s} = \frac{2\pi}{N \, T_c}$, 
+the OFDM subcarriers remain orthogonal over the symbol duration. 
+With $\omega_0 = 0$, the discrete-time signal becomes:
+
+```math
+s_s[k] = \sum^{N-1}_{n=0} X_n \, \exp \Bigg[ j \, \frac{n \, 2 \, \pi \, k}{N}  \Bigg] 
+```
+
+This expression is the Inverse Discrete Fourier Transform (IDFT) 
+of the modulated data symbols $X_n = A_n e^{j \phi_n}$
+In practical systems, the OFDM waveform is generated using the 
+Inverse Fast Fourier Transform (IFFT), and recovered at the receiver 
+using the FFT.
+
+Note, the orthogonality condition is satisfied because:
+
+```math
+\int_0^{T_s} dt \, \exp \Big( j \, (w_n - w_m) \, t \Big ) = 0, \quad \text{for } n \ne m
+```
+In practice, this integration window of duration $T_s$ is realized 
+by the receiver's matched filter (or equivalently, by the FFT operation) 
+that processes one OFDM symbol at a time. Proper time synchronization 
+ensures that the window boundaries align with the transmitted symbol, 
+preserving subcarrier orthogonality.
+
 ## Frame Detection
 
 ### Autocorrelation
