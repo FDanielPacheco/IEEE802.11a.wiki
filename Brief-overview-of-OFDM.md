@@ -6,7 +6,7 @@ frequency-selective wideband channel into multiple flat-fading
 narrowband channels, simplifying equalization and improving 
 robustness to multipath effects.
 
-### Real-Life Problems Solved
+## Real-Life Problems Solved
 
 The primary issue addressed by OFDM is Inter-Symbol 
 Interference (ISI), which arises from multipath propagation.
@@ -30,7 +30,7 @@ to its beginning. This introduces some redundancy, but it allows
 the receiver to handle multipath reflections more effectively, 
 ensuring the orthogonality of subcarriers is preserved.
 
-### Why OFDM Is an Effective Solution
+## Why OFDM Is an Effective Solution
 
 For a narrowband signal, the channel frequency response is approximately
 flat, meaning all frequency components experience similar attenuation. 
@@ -48,7 +48,7 @@ Frequency Shift Keying (MFSK), Phase Shift Keying (MPSK), or Quadrature
 Amplitude Modulation (QAM) can be independently applied to each subcarrier, 
 allowing adaptive modulation based on channel conditions.
 
-### OFDM Waveform
+## OFDM Waveform
 
 Each subcarrier can be described as:
 
