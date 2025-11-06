@@ -36,9 +36,8 @@ In discrete-time, this becomes a convolution:
     \Re_{rx}[n] = \sum_{k=0}^{L-1} r[k] \, x^*[k - n]
 ```
 
-Where $L$ is the length of the preamble sequence.
-The time instant $\hat{n}_0$ that maximizes $\mid\Re_{rx}[n] \mid$ corresponds to the estimated 
-start of the frame:
+Where $L$ is the length of the preamble sequence.  
+The time instant $\hat{n_0}$ that maximizes $| \Re_{rx}[n] |$ corresponds to the estimated start of the frame:
 
 ```math
     \hat{n}_0 = \arg \max_n \mid y[n] \, \mid
