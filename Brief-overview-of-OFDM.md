@@ -88,7 +88,7 @@ using the FFT.
 Note, the orthogonality condition is satisfied because:
 
 ```math
-\int_0^{T_s} dt \, \exp \Big( j \, (w_n - w_m) \, t \Big ) = 0, \quad \text{for } n \ne m
+\int_0^{T_s} dt \, \text{exp} \Big( j \, (w_n - w_m) \, t \Big ) = 0, \quad \text{for } n \ne m
 ```
 In practice, this integration window of duration $T_s$ is realized 
 by the receiver's matched filter (or equivalently, by the FFT operation) 
