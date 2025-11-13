@@ -92,4 +92,6 @@ pilot sequences for fine timing.
 
 This hybrid approach achieves a balance between robustness and computational efficiency.
 
-### Frequency Offset Correction
+
+
+
