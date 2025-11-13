@@ -91,7 +91,7 @@ In practice, modern OFDM systems often combine both methods:
 pilot sequences for fine timing.
 
 This hybrid approach achieves a balance between robustness and computational efficiency.
-
+..
 
 
 
