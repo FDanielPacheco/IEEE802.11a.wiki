@@ -91,7 +91,25 @@ In practice, modern OFDM systems often combine both methods:
 pilot sequences for fine timing.
 
 This hybrid approach achieves a balance between robustness and computational efficiency.
-..
 
+### Frequency Offset Correction
+When the received signal is downconverted and sampled, this process introduces a carrier frequency offset (CFO). The CFO must be estimated and corrected to maintain the orthogonality of the OFDM subcarriers. In an OFDM receiver, the CFO estimation is performed in two stages. The first stage uses the short training sequence (STS) of the preamble and provides a coarse frequency estimate.
 
+The STS consists of ten consecutive and identical segments $S_i$, where each segment contains 16 complex samples $x_{i,j}$. Thus,
 
+```math 
+   S_i = {x_{i,0},x_{i,1},...,x_{i,15}} \; for \;  i = 0,...,9
+```
+Because each 16-sample segment is identical, every sample repeats with a period of $N = 16$. When a carrier frequency offset is present, the received samples can be written as:
+``` math 
+    r[n]=x[n]e^{jωn},
+```
+where $\omega$ is the discrete-time frequency offset. The phase difference between samples separated by 16 positions is therefore constant and equal to $16\omega$.
+
+This property allows us to estimate the frequency offset by computing the autocorrelation of the received signal with a lag of 16 samples. The estimate is obtained from the phase of the averaged correlation:
+```math
+   \alpha = arg\Big(\frac{1}{16}\sum_{i=0}^{N - 15}r[n]\overline{r}[n + 16]\Big),
+```
+where $N$ is the window size over which the correlation is computed, and the overline denotes complex conjugation.
+
+The value $\alpha$ is proportional to the carrier frequency offset and can be used to perform coarse correction before fine estimation using the long training sequence (LTS).
