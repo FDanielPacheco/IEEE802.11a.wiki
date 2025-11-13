@@ -6,5 +6,5 @@
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
   - [Matched Filtering](Frame-Detection#matched-filtering)
-  - [Frame Offset Correction](Frame-Detection#matched-filtering)
+  - [Frequency Offset Correction](Frame-Detection#matched-filtering)
 - [Frame Decoding](Frame-Decoding)
