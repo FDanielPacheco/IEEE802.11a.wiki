@@ -42,6 +42,12 @@ narrowband subchannels, each modulated by an independent subcarrier. Since
 each subcarrier experiences a nearly flat channel response, simpler 
 equalization can be applied per subcarrier at the receiver.
 
+By designing the subcarriers to be orthogonal to each other, OFDM allows their 
+spectra to overlap without causing inter-carrier interference (ICI). This orthogonality
+also enables efficient implementation using the IFFT/FFT, which generates and 
+demodulates all subcarriers simultaneously. As a result, OFDM achieves high spectral 
+efficiency while maintaining low-complexity processing.
+
 Another advantage of OFDM is its flexibility with modulation schemes. 
 Traditional modulations such as M-ary Amplitude Shift Keying (MASK), 
 Frequency Shift Keying (MFSK), Phase Shift Keying (MPSK), or Quadrature 
