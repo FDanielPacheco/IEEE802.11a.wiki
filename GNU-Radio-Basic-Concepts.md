@@ -159,3 +159,7 @@ Consider the example of, a PHY layer block sends a message (crc_ok: true) to a M
 block, which then decides to send an ACK response message back to the PHY.
 Another example, passing a complex channel estimate vector or an estimated CFO value to a 
 subsequent correction block.
+
+[1] Tanguy Risset, "Introduction to GNU Radio MAC-TC." Accessed: Dec. 4, 2025. [Online]. Available: https://gnuradio-fr-18.sciencesconf.org/data/pages/gnuRadioArchitecture.pdf
+
+[2] GNU Radio, Accessed: Dec. 4, 2025. [Online]. Available: https://wiki.gnuradio.org/index.php/Tutorials
