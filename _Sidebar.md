@@ -6,7 +6,7 @@
 - [GNU Radio Basic Concepts](GNU-Radio-Basic-Concepts)
   - [GNU Radio Software Layers](GNU-Radio-Basic-Concepts#GNU-Radio-Software-Layers)
   - [Block Structure and the Scheduler](GNU-Radio-Basic-Concepts#Block-Structure-and-the-Scheduler)
-  - [VOLK](GNU-Radio-Basic-Concepts#VOLK-—-Vector-Optimized-Library-of-Kernels)
+  - [VOLK](GNU-Radio-Basic-Concepts#Vector-Optimized-Library-of-Kernels)
   - [Message Passing and Metadata](GNU-Radio-Basic-Concepts#Message-Passing-and-Metadata)
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
