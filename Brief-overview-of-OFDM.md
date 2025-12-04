@@ -174,7 +174,7 @@ Field | Contents | Duration | Repetition | Purpose
 STF | 10 short OFDM symbols | 8 μs | 10 repetitions of a short sequence | Packet detection, AGC convergence, coarse frequency offset estimation
 LTF | 2 long OFDM symbols | 8 μs | 2 repetitions | Channel estimation, fine frequency offset correction
 
-### References
+## References
 
 [1] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
 
