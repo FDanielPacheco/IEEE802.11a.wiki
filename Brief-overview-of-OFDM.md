@@ -24,7 +24,7 @@ is transmitted in parallel over many subcarriers, each subcarrier
 operates at a lower data rate, effectively increasing the symbol
 time relative to the channel delay spread.
 
-To further reduce ISI, each OFDM symbol includes a cyclic prefix
+To further reduce ISI, each OFDM symbol includes a Cyclic Prefix
 (CP), a guard interval created by copying the end of the symbol 
 to its beginning. This introduces some redundancy, but it allows 
 the receiver to handle multipath reflections more effectively, 
@@ -43,7 +43,7 @@ each subcarrier experiences a nearly flat channel response, simpler
 equalization can be applied per subcarrier at the receiver.
 
 By designing the subcarriers to be orthogonal to each other, OFDM allows their 
-spectra to overlap without causing inter-carrier interference (ICI). This orthogonality
+spectra to overlap without causing Inter-Carrier Interference (ICI). This orthogonality
 also enables efficient implementation using the IFFT/FFT, which generates and 
 demodulates all subcarriers simultaneously. As a result, OFDM achieves high spectral 
 efficiency while maintaining low-complexity processing.
