@@ -121,7 +121,7 @@ a simpler work() function can be used, overriding general_work().
 gr::sync_interpolator |	Interpolation. noutput_items = ninput_items × interpolation rate. | Upsampling filters, pulse shaping filters for transmitters. |
 
 
-## VOLK — Vector-Optimized Library of Kernels
+## Vector-Optimized Library of Kernels
 
 Is a library of essential DSP functions written in C and optimized for different 
 CPU architectures. VOLK automatically detects the capabilities of the host 
