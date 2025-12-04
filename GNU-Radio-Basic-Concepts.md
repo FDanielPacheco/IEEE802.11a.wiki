@@ -160,6 +160,8 @@ block, which then decides to send an ACK response message back to the PHY.
 Another example, passing a complex channel estimate vector or an estimated CFO value to a 
 subsequent correction block.
 
+## References
+
 [1] Tanguy Risset, "Introduction to GNU Radio MAC-TC." Accessed: Dec. 4, 2025. [Online]. Available: https://gnuradio-fr-18.sciencesconf.org/data/pages/gnuRadioArchitecture.pdf
 
 [2] GNU Radio, Accessed: Dec. 4, 2025. [Online]. Available: https://wiki.gnuradio.org/index.php/Tutorials
