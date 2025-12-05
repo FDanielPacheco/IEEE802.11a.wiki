@@ -8,3 +8,27 @@ This stage maps the output samples of the FFT into points in the IQ plane corres
 
 Fig 1 Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
 
+## Deinterleaving
+To prevent the effect of burst errors, which tend to affect bits in close together, the data bits are interleaved at the transmitter. This process must be reversed at the receiver side in order to recover the bits in their intended order. 
+This process is illustrated below 
+
+<img width="611" height="46" alt="image" src="https://github.com/user-attachments/assets/1f71c71a-b712-455a-a113-e70cb0bb02e0" />
+
+Fig 2. Data sequence before interleaving
+
+<img width="617" height="52" alt="image" src="https://github.com/user-attachments/assets/11cbd80f-3442-4750-af6c-4c54ba1942e5" />
+
+Fig 3.Data sequence received and with burst errors
+
+<img width="627" height="52" alt="image" src="https://github.com/user-attachments/assets/5de781d4-5309-4e3d-918a-12530ff7631a" />
+
+Fig 4. Data sequence after deinterleaving
+
+## Convolutional Decoding
+
+The deinterleaved bit sequence is sent to the Viterbi decoder, which uses soft bits—derived from the received constellation points—to decode the convolutional code and recover the most likely original bit sequence.
+
+## Descrambling
+
+At the transmitter side scrambling randomizes the bitstream to avoid long runs of 0s or 1s, which can cause timing and synchronization problems during transmission.
+At the receiver side the descrambler restores the original bit pattern.
