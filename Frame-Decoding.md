@@ -4,9 +4,15 @@ Unlike the previous the OFDM symbol, which was a time domain signal, the samples
 Due to channel effects this samples must be corrected for those effects. To this end, pilot symbols are employed to estimate channel parameters
 such as attenuation and frequency offset.
 
+## GRC - Equalization 
 
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_LO.jpg.jpg" alt="inputwaveform" width="900" height="auto" />
 
+Fig. 1. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
 
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LMS_and_LO.jpg.jpg" alt="inputwaveform" width="900" height="auto" />
+
+Fig. 2. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (LMS) channel parameter estimate
 
 
 
@@ -16,7 +22,7 @@ The GNU radio block the performs this operations is represented below:
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_decode.png" alt="inputwaveform" width="900" height="auto" />
  
-Fig 1. GNU radio block for frame decoding
+Fig. 1. GRC radio block for frame decoding
  
 
 ## Demodulation
