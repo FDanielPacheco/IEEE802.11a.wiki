@@ -3,7 +3,7 @@
   - [Real-Life Problems Solved](Brief-overview-of-OFDM#real-life-problems-solved)
   - [Why OFDM Is an Effective Solution](Brief-overview-of-OFDM#why-ofdm-is-an-effective-solution)
   - [OFDM Waveform](Brief-overview-of-OFDM#ofdm-waveform)
-  - [IEEE 802.11a/g OFDM Technical Specifications](Brief-overview-of-OFDM#IEEE-802.11-OFDM-Technical-Specifications)
+  - [IEEE 802.11a/g OFDM Technical Specifications](Brief-overview-of-OFDM#IEEE-80211-OFDM-Technical-Specifications)
 - [GNU Radio Basic Concepts](GNU-Radio-Basic-Concepts)
   - [GNU Radio Software Layers](GNU-Radio-Basic-Concepts#GNU-Radio-Software-Layers)
   - [Block Structure and the Scheduler](GNU-Radio-Basic-Concepts#Block-Structure-and-the-Scheduler)
