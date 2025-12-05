@@ -116,7 +116,7 @@ The normalized autocorrelation output is visualized using a Time Sink (Fig. 3). 
 
 ![autocorrelator\_out](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelation%2Bwaveform.jpg)
 
-Fig. 3. Autocorrelation output (top) and delayed input waveform (bottom), delayed by 16 samples corresponding to the STF periodicity, for SNR = 30 dB and $N_{win}=48$.
+Fig. 3. Autocorrelation output (top) and delayed input waveform (bottom), delayed by 16 samples corresponding to the STF periodicity, for SNR = 30 dB and $N_{win}$=48.
 
 This output confirms that the STF spans 8 µs and that the autocorrelator correctly identifies its repeated structure. In a basic packet-detection strategy, the following block (e.g., `WiFi Short Sync`) would:
 
