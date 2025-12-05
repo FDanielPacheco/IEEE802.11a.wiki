@@ -6,6 +6,8 @@ such as attenuation and frequency offset.
 
 ## GRC - Equalization 
 
+The equalization procedure at after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
+
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_LO.jpg.jpg" alt="inputwaveform" width="900" height="auto" />
 
 Fig. 1. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
@@ -14,7 +16,8 @@ Fig. 1. GRC 16-QAM plot of the received signal affected by local oscilattor mism
 
 Fig. 2. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (LMS) channel parameter estimate
 
-
+In the Fig. 1 the equalization was performed using least squares (LS) estimate. It can be seen that the resulting constellation as a circular shape, a direct effect from the imperfect phase estimation. On Fig. 2. the same OFDM symbols were estimated via the least mean square (LMS), resultins in a clear 
+difference in the constellation shape. Here the overlapping of the received symbols is considerably less thus resulting in a more efficient communications link. 
 
 After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
