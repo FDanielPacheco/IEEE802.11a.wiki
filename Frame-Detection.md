@@ -135,23 +135,66 @@ Increasing the window size averages across multiple STF repetitions, producing a
 
 ## Frequency Offset Correction
 
-When the received signal is down converted and sampled, this process introduces a carrier frequency offset (CFO). The CFO must be estimated and corrected to maintain the orthogonality of the OFDM subcarriers. In an OFDM receiver, the CFO estimation is performed in two stages. The first stage uses the short training sequence (STS) of the preamble and provides a coarse frequency estimate.
+When the received signal is down-converted and sampled, the process introduces a Carrier Frequency Offset (CFO), which arises from the mismatch between the transmitter and receiver Local Oscillators (LO). As explained in Sourour *et al.* [1], this offset manifests as a continuous phase rotation of the incoming I/Q samples in the time domain. A second type of offset, the Sampling Frequency Offset (SFO), originates from sampling-rate mismatches and appears as a phase rotation of constellation points after the FFT.
+In an OFDM receiver, both phenomena must be estimated and corrected to preserve subcarrier orthogonality and prevent ICI.
 
-The STS consists of ten consecutive and identical segments $S_i$, where each segment contains 16 complex samples $x_{i,j}$. Thus,
+The CFO estimation is performed in two stages. The coarse estimation relies on the Short Training Sequence (STS) in the short preamble, 
+while the fine estimation uses the Long Training Sequence (LTS). SFO is later corrected using the pilot subcarriers of each OFDM symbol.
+Below, we detail how the coarse CFO estimate is obtained, following the method also described in [1].
 
-```math 
-   S_i = {x_{i,0},x_{i,1},...,x_{i,15}} \; for \;  i = 0,...,9
-```
-Because each 16-sample segment is identical, every sample repeats with a period of $N = 16$. When a carrier frequency offset is present, the received samples can be written as:
-``` math 
-    r[n]=x[n]e^{jωn},
-```
-where $\omega$ is the discrete-time frequency offset. The phase difference between samples separated by 16 positions is therefore constant and equal to $16\omega$.
+### Coarse CFO Estimation using the STS
 
-This property allows us to estimate the frequency offset by computing the autocorrelation of the received signal with a lag of 16 samples. The estimate is obtained from the phase of the averaged correlation:
+The STS consists of ten consecutive and identical segments ( $S_i$ ), each containing 16 complex samples ( x_{i,j} ):
+
 ```math
-   \alpha = arg\Big(\frac{1}{16}\sum_{i=0}^{N - 15}r[n]\overline{r}[n + 16]\Big),
+S_i = \{x_{i,0}, x_{i,1}, \ldots, x_{i,15}\}, \quad i = 0,\ldots,9
 ```
-where $N$ is the window size over which the correlation is computed, and the overline denotes complex conjugation.
 
-The value $\alpha$ is proportional to the carrier frequency offset and can be used to perform coarse correction before fine estimation using the long training sequence (LTS).
+Since each 16-sample block repeats, every received sample repeats with a period of ( $N$=16 ).
+If a carrier frequency offset is present, the received signal can be expressed as:
+
+```math
+r[n] = x[n] e^{j\omega n},
+```
+
+where $\omega$ is the discrete-time frequency offset.
+Because the samples separated by 16 positions experience the same accumulated phase rotation, the phase difference between them is 
+constant and equal to ( 16$\omega$ ).
+
+This periodic structure allows us to estimate the CFO by computing the autocorrelation of the received samples with a lag of 16:
+
+```math
+\alpha_{ST}
+    = \arg\left(
+        \frac{1}{16}
+        \sum_{n=0}^{N-15} r[n] \, \overline{r[n+16]}
+      \right),
+```
+
+where $N$ is the number of samples of the short preamble used for the estimate.
+The resulting value  \alpha_{ST} is proportional to the CFO and provides the coarse correction. 
+Each subsequent time-domain sample can then be corrected as:
+
+```math
+r'[m] = r[m] e^{-jm\alpha_{ST}}.
+```
+
+### Fine CFO Estimation Using the LTS
+
+A more accurate CFO estimate can be obtained from the LTS which contains two identical 64-sample blocks. 
+Using the same principle as above, the phase accumulated over 64 samples yields:
+
+```math
+\alpha_{LT}
+    = \frac{1}{64}
+      \arg\left(
+        \sum_{n=0}^{63} r[n] \, \overline{r[n+64]}
+      \right).
+```
+
+This step refines the coarse estimate and compensates the residual CFO before channel estimation and equalization. 
+As noted in [1], the LTS-based estimate is more precise due to the larger sample separation.
+
+## Reference
+
+[1] Sourour, Essam, Hussein El-Ghoroury, and Dale McNeill. “Frequency Offset Estimation and Correction in the IEEE 802.11a WLAN.” IEEE VTC 2004-Fall, vol. 7, 2004.
