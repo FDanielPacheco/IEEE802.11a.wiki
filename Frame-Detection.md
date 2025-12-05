@@ -77,7 +77,7 @@ strong peak, indicating the potential start of the OFDM frame.
 This approach is computationally simpler than matched filtering and tolerant to 
 Carrier Frequency Offset (CFO), because both repeated segments experience the 
 same phase rotation. Making it popular in practical systems such as 
-IEEE 802.11 and DVB-T.
+IEEE802.11 and DVB-T.
 
 ## Comparison and Practical Considerations
 
@@ -96,6 +96,12 @@ In practice, modern OFDM systems often combine both methods:
 pilot sequences for fine timing.
 
 This hybrid approach achieves a balance between robustness and computational efficiency.
+
+## GRC Implementation
+
+The implementation of the autocorrelator, on the IEEE802.11 a/g receiver, ensures the detection of a starting packet,
+using the STS  
+
 
 ## Frequency Offset Correction
 
