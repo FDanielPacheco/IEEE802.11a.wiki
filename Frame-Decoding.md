@@ -1,4 +1,4 @@
--After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
+After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
 The GNU radio block the performs this operations is represented below:
 
@@ -37,3 +37,9 @@ The deinterleaved bit sequence is sent to the Viterbi decoder, which uses soft b
 
 At the transmitter side scrambling randomizes the bitstream to avoid long runs of 0s or 1s, which can cause timing and synchronization problems during transmission.
 At the receiver side the descrambler restores the original bit pattern.
+
+## References 
+
+[1] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
+
+[2] B. Bloessl, M. Segata, C. Sommer, and F. Dressler, “An IEEE 802.11a/g/p OFDM receiver for GNU radio,” in Proceedings of the Second Workshop on Software Radio Implementation Forum, 2013, pp. 9–16. doi: 10.1145/2491246.2491248.
