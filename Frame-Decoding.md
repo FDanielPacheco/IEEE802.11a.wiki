@@ -25,7 +25,7 @@ The GNU radio block the performs this operations is represented below:
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_decode.png" alt="inputwaveform" width="900" height="auto" />
  
-Fig. 1. GRC radio block for frame decoding
+Fig. 1. GRC block diagram for symbol equalization and frame decoding
  
 
 ## Demodulation
