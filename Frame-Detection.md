@@ -97,7 +97,7 @@ pilot sequences for fine timing.
 
 This hybrid approach achieves a balance between robustness and computational efficiency.
 
-## GRC Implementation
+## GRC Implementation - Autocorrelator
 
 The autocorrelator implemented in the IEEE 802.11a/g receiver is responsible for detecting the start of a packet by exploiting the repeated structure of the STF, shown in Fig. 1 of this section. The correlator computes a moving average of the conjugate of the input signal with a delayed version of itself. The two key parameters are:
 
