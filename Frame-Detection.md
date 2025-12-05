@@ -19,7 +19,7 @@ the known structure of the transmitted preamble.
 
 ![inputwaveform](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/inputwaveform.jpg)
 
-Fig. 1. In-Phase of Short Preamble of IEEE802.11 a/g. 
+Fig. 1. In-Phase of Short Preamble of IEEE 802.11a/g, only the relative amplitude is important. 
 
 ## Matched Filtering Method
 
@@ -99,8 +99,44 @@ This hybrid approach achieves a balance between robustness and computational eff
 
 ## GRC Implementation
 
-The implementation of the autocorrelator, on the IEEE802.11 a/g receiver, ensures the detection of a starting packet,
-using the STS  
+Here is the improved version **fully in Markdown**, ready to paste into GitHub.
+
+---
+
+## GRC Implementation
+
+The autocorrelator implemented in the IEEE 802.11a/g receiver is responsible for detecting the start of a packet by exploiting the repeated structure of the STF, shown in Fig. 1 of this section. The correlator computes a moving average of the conjugate of the input signal with a delayed version of itself. The two key parameters are:
+
+* Autocorrelation window ( $N_{\text{win}}$ )
+* Power (energy) window ( $N_{\text{pw}}$ ) for normalization
+
+Both windows are implemented as multiples of the 16-sample STF periodicity.
+
+Fig. 2 shows the block-level implementation. Although these windows could theoretically be equal in an ideal channel, real systems must handle fading, noise, and overlapping packets. Using a separate power window stabilizes the normalization term and ensures that the autocorrelation output remains reliably bounded between 0 and 1, even under interference.
+
+![autocorrelator](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_autocorrelator.png)
+
+Fig. 2. GRC implementation of the autocorrelator. The top branch computes the autocorrelation; the bottom branch computes the signal power for normalization.
+
+The normalized autocorrelation output is visualized using a Time Sink (Fig. 3). The autocorrelation values (black trace) remain within ($[0,1]$). The delayed input waveform (red trace) is amplitude-scaled and vertically shifted strictly for visualization, and therefore its vertical axis has no absolute meaning. The center red line is a plotting artifact.
+
+![autocorrelator\_out](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelation%2Bwaveform.jpg)
+
+Fig. 3. Autocorrelation output (top) and delayed input waveform (bottom), delayed by 16 samples corresponding to the STF periodicity.
+
+This output confirms that the STF spans 8 µs and that the autocorrelator correctly identifies its repeated structure. In a basic packet-detection strategy, the following block (e.g., `WiFi Short Sync`) would:
+
+1. Check if the autocorrelation exceeds a threshold (e.g., 0.7).
+2. Count how many consecutive samples remain above this threshold.
+3. If the count exceeds another threshold (e.g., 20 samples), insert a stream tag marking the start of a packet.
+
+![autocorrelator\_comp](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelator_comparsion.png)
+
+Fig. 4. Autocorrelation comparison for different ( $N_{\text{win}}$ ) values under two SNR conditions, generated using the Channel Model block.
+
+Fig. 4 illustrates the effect of window size and SNR on the autocorrelation. At low SNR, noise reduces the similarity between repeated STF sequences, lowering the correlation peaks. When the window size is minimal, equal to a single 16-sample STF, each repetition accumulates different noise, making each segment slightly unique and reducing the correlation value.
+
+Increasing the window size averages across multiple STF repetitions, producing a more global similarity measure. This suppresses noise variations, stabilizes the correlation output, and significantly improves packet detection robustness under fading or interference.
 
 
 ## Frequency Offset Correction
