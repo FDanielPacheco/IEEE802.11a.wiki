@@ -103,7 +103,7 @@ ensures that the window boundaries align with the transmitted symbol,
 preserving subcarrier orthogonality.
 
 
-## IEEE 802.11 OFDM Technical Specifications
+## IEEE 802.11a/g OFDM Technical Specifications
 
 The following tables summarize the key physical layer parameters used 
 for OFDM in the 802.11a (5 GHz band) and 802.11g (2.4 GHz band) standards.
