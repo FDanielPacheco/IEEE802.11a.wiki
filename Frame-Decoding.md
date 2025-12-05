@@ -1,12 +1,17 @@
 -After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
+The GNU radio block the performs this operations is represented below:
+
+<img width="176" height="87" alt="image" src="https://github.com/user-attachments/assets/c9979581-c7b5-4843-af8a-cf0733e50c29" />
+
+Fig 1. GNU radio block for frame decoding
 
 ## Demodulation
 This stage maps the output samples of the FFT into points in the IQ plane corresponding to the 48 data subcarriers per OFDM symbol.
 
 <img width="675" height="300" alt="image" src="https://github.com/user-attachments/assets/72259226-ec50-445a-8cb8-b0ef9812d198" />
 
-Fig 1 Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
+Fig 2. Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
 
 ## Deinterleaving
 To prevent the effect of burst errors, which tend to affect bits in close together, the data bits are interleaved at the transmitter. This process must be reversed at the receiver side in order to recover the bits in their intended order. 
@@ -14,15 +19,15 @@ This process is illustrated below
 
 <img width="611" height="46" alt="image" src="https://github.com/user-attachments/assets/1f71c71a-b712-455a-a113-e70cb0bb02e0" />
 
-Fig 2. Data sequence before interleaving
+Fig 3. Data sequence before interleaving
 
 <img width="617" height="52" alt="image" src="https://github.com/user-attachments/assets/11cbd80f-3442-4750-af6c-4c54ba1942e5" />
 
-Fig 3.Data sequence received and with burst errors
+Fig 4. Data sequence received and with burst errors
 
 <img width="627" height="52" alt="image" src="https://github.com/user-attachments/assets/5de781d4-5309-4e3d-918a-12530ff7631a" />
 
-Fig 4. Data sequence after deinterleaving
+Fig 5. Data sequence after deinterleaving
 
 ## Convolutional Decoding
 
