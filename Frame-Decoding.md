@@ -1,3 +1,14 @@
+## Symbol Equalization 
+At the output of the FFT we receive a set of complex samples constituting the  (Q)uadrature and(I)n phase component of the symbol constellation.
+Unlike the previous the OFDM symbol, which was a time domain signal, the samples at the output of the FFT are in the frequency domain.
+Due to channel effects this samples must be corrected for those effects. To this end, pilot symbols are employed to estimate channel parameters
+such as attenuation and frequency offset.
+
+
+
+
+
+
 After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
 The GNU radio block the performs this operations is represented below:
