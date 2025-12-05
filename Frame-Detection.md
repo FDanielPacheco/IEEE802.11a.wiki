@@ -1,9 +1,8 @@
-## Frame Detection
-
 In practical OFDM systems, accurate frame detection is essential to correctly identify 
-the start of each OFDM symbol before demodulation. Due to channel impairments such as 
-multipath propagation, frequency offset, and additive noise, the receiver must employ 
-robust synchronization techniques to recover symbol timing and carrier frequency.
+the start of each OFDM symbol before applying FFT and demodulation. Due to channel 
+impairments such as multipath propagation, Sampling Frequency Offset (SFO) between 
+the receiver and transmitter and noise, the receiver must employ robust synchronization 
+techniques to recover symbol timing and carrier frequency.
 
 The objective of frame detection is to determine the beginning of an OFDM frame 
 within a continuous stream of received samples. Incorrect detection leads to loss 
@@ -12,13 +11,17 @@ of orthogonality between subcarriers, ICI, and degraded demodulation performance
 Typically, frame detection is performed in two steps:
 - Coarse timing estimation: Detecting the approximate start of the OFDM frame.
 - Fine timing and frequency estimation: Refining synchronization using known preamble 
-symbols or pilot subcarriers.
+symbols and/or pilot subcarriers.
 
 Several techniques exist for coarse detection, the most common being 
 _matched filtering_ and _autocorrelation-based_ methods, both leveraging 
 the known structure of the transmitted preamble.
 
-### Matched Filtering Method
+![inputwaveform](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/inputwaveform.jpg)
+
+Fig. 1. In-Phase of Short Preamble of IEEE802.11 a/g. 
+
+## Matched Filtering Method
 
 Matched filtering is an optimal detection technique in the presence of 
 Additive White Gaussian Noise (AWGN). The received signal $r(t)$ is correlated 
@@ -37,18 +40,18 @@ In discrete-time, this becomes a convolution:
 ```
 
 Where $L$ is the length of the preamble sequence.  
-The time instant $\hat{n_0}$ that maximizes $| \Re_{rx}[n] |$ corresponds to the estimated start of the frame:
+The time instant $\hat{n_0}$ that maximizes $| \Re_{rx}[n] |$ corresponds to the
+estimated start of the frame:
 
 ```math
     \hat{n}_0 = \arg \max_n \mid y[n] \, \mid
 ```
 
 Matched filtering offers high detection accuracy and good noise resilience, but 
-its computational complexity increases linearly with the preamble length. It is 
-particularly effective when the transmitted preamble has good autocorrelation 
-properties (e.g., Zadoff–Chu or m-sequences).
+its computational complexity increases with the preamble length. It is particularly
+effective when the transmitted preamble has good autocorrelation properties.
 
-### Autocorrelation-Based Method
+## Autocorrelation-Based Method
 
 Autocorrelation-based detection exploits the repetitive structure present in 
 many OFDM preambles. Instead of correlating the received signal with a known 
@@ -71,11 +74,12 @@ A normalized detection metric can then be defined as:
 When the received signal aligns with the repeated preamble, $M[n]$ exhibits a 
 strong peak, indicating the potential start of the OFDM frame.
 
-This approach is computationally simpler than matched filtering and more robust 
-to carrier frequency offset (CFO), making it popular in practical systems such as 
+This approach is computationally simpler than matched filtering and tolerant to 
+Carrier Frequency Offset (CFO), because both repeated segments experience the 
+same phase rotation. Making it popular in practical systems such as 
 IEEE 802.11 and DVB-T.
 
-### Comparison and Practical Considerations
+## Comparison and Practical Considerations
 
 Matched filtering provides the highest theoretical detection sensitivity under 
 AWGN conditions, but requires precise knowledge of the transmitted preamble 
@@ -83,7 +87,8 @@ and higher computational effort.
 
 Autocorrelation methods, on the other hand, are simpler and effective when 
 the preamble includes periodic structures. However, they can exhibit increased 
-false-alarm probability in low SNR or in channels with strong multipath.
+false-alarm probability in low SNR or in channels with strong multipath or there 
+is a very low input signal if not previously filtered.
 
 In practice, modern OFDM systems often combine both methods:
 - Autocorrelation is used for coarse timing and frequency offset estimation.
@@ -92,8 +97,9 @@ pilot sequences for fine timing.
 
 This hybrid approach achieves a balance between robustness and computational efficiency.
 
-### Frequency Offset Correction
-When the received signal is downconverted and sampled, this process introduces a carrier frequency offset (CFO). The CFO must be estimated and corrected to maintain the orthogonality of the OFDM subcarriers. In an OFDM receiver, the CFO estimation is performed in two stages. The first stage uses the short training sequence (STS) of the preamble and provides a coarse frequency estimate.
+## Frequency Offset Correction
+
+When the received signal is down converted and sampled, this process introduces a carrier frequency offset (CFO). The CFO must be estimated and corrected to maintain the orthogonality of the OFDM subcarriers. In an OFDM receiver, the CFO estimation is performed in two stages. The first stage uses the short training sequence (STS) of the preamble and provides a coarse frequency estimate.
 
 The STS consists of ten consecutive and identical segments $S_i$, where each segment contains 16 complex samples $x_{i,j}$. Thus,
 
