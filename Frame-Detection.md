@@ -17,7 +17,7 @@ Several techniques exist for coarse detection, the most common being
 _matched filtering_ and _autocorrelation-based_ methods, both leveraging 
 the known structure of the transmitted preamble.
 
-![inputwaveform](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/inputwaveform.jpg)
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/inputwaveform.jpg" alt="inputwaveform" width="900" height="auto" />
 
 Fig. 1. In-Phase of Short Preamble of IEEE 802.11a/g, only the relative amplitude is important. 
 
@@ -108,13 +108,13 @@ Both windows are implemented as multiples of the 16-sample STF periodicity.
 
 Fig. 2 shows the block-level implementation. Although these windows could theoretically be equal in an ideal channel, real systems must handle fading, noise, and overlapping packets. Using a separate power window stabilizes the normalization term and ensures that the autocorrelation output remains reliably bounded between 0 and 1, even under interference.
 
-![autocorrelator](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_autocorrelator.png)
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_autocorrelator.png" alt="autocorrelator" width="900" height="auto" />
 
 Fig. 2. GRC implementation of the autocorrelator. The top branch computes the autocorrelation; the bottom branch computes the signal power for normalization.
 
 The normalized autocorrelation output is visualized using a Time Sink (Fig. 3). The autocorrelation values (black trace) remain within ($[0,1]$). The delayed input waveform (red trace) is amplitude-scaled and vertically shifted strictly for visualization, and therefore its vertical axis has no absolute meaning. The center red line is a plotting artifact.
 
-![autocorrelator\_out](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelation%2Bwaveform.jpg)
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelation%2Bwaveform.jpg" alt="autocorrelatorout" width="900" height="auto" />
 
 Fig. 3. Autocorrelation output (top) and delayed input waveform (bottom), delayed by 16 samples corresponding to the STF periodicity, for SNR = 30 dB and $N_{win}$=48.
 
@@ -124,7 +124,7 @@ This output confirms that the STF spans 8 µs and that the autocorrelator correc
 2. Count how many consecutive samples remain above this threshold.
 3. If the count exceeds another threshold (e.g., 20 samples), insert a stream tag marking the start of a packet.
 
-![autocorrelator\_comp](https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelator_comparsion.png)
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/autocorrelator_comparsion.png" alt="autocorrelatorcomp" width="900" height="auto" />
 
 Fig. 4. Autocorrelation comparison for different ( $N_{\text{win}}$ ) values under two SNR conditions, generated using the Channel Model block.
 
@@ -194,6 +194,17 @@ Using the same principle as above, the phase accumulated over 64 samples yields:
 
 This step refines the coarse estimate and compensates the residual CFO before channel estimation and equalization. 
 As noted in [1], the LTS-based estimate is more precise due to the larger sample separation.
+
+## GRC Implementation - Synchronization with STS and LTS
+
+The implementation of both of this functionalities and the previously mentioned detection of a packet starting and its
+correspondent tagging, is demonstrated in Fig. 5.
+
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_sync.png" alt="grsync" width="900" height="auto" />
+
+Fig. 5. GRC implementation of the packet detection tagging, CFO correction, synchronization and preamble remover. 
+
+
 
 ## Reference
 
