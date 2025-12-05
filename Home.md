@@ -21,9 +21,10 @@ used in the IEEE 802.11a standard.
   - [Autocorrelation](Frame-Detection#autocorrelation)
   - [Matched Filtering](Frame-Detection#matched-filtering)
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
-- [Frame Decoding](Frame-Decoding)
+ 
 
 [Week4]
+- [Frame Decoding](Frame-Decoding)
 [Week5]
 [Week6]
 
