@@ -5,3 +5,5 @@ This stage is done in four main parts : demodulation, deinterleaving, convulotio
 This stage maps the output samples of the FFT into points in the IQ plane.
 
 <img width="675" height="300" alt="image" src="https://github.com/user-attachments/assets/72259226-ec50-445a-8cb8-b0ef9812d198" />
+
+Fig 1 Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
