@@ -174,9 +174,11 @@ Field | Contents | Duration | Repetition | Purpose
 STF | 10 short OFDM symbols | 8 μs | 10 repetitions of a short sequence | Packet detection, AGC convergence, coarse frequency offset estimation
 LTF | 2 long OFDM symbols | 8 μs | 2 repetitions | Channel estimation, fine frequency offset correction
 
+The packet structure is demonstrated in Fig.2. 
+
 ![ieee_packet](https://openofdm.readthedocs.io/en/latest/_images/training.png)
 
-Fig. 2. IEEE802.11 a/g OFDM Packet Structure [1]
+Fig. 2. IEEE 802.11a/g OFDM Packet Structure [1]
 
 ## References
 
