@@ -2,7 +2,7 @@ After the symbol constellation has been received and equalized in magnitude and 
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
 The GNU radio block the performs this operations is represented below:
 
-<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/c9979581-c7b5-4843-af8a-cf0733e50c29" />
+<src="https://github.com/user-attachments/assets/c9979581-c7b5-4843-af8a-cf0733e50c29" img width="400" height="200" alt="image" >
  
 Fig 1. GNU radio block for frame decoding
 
