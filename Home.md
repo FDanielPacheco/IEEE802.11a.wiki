@@ -15,6 +15,7 @@ used in the IEEE 802.11a standard.
   - [Block Structure and the Scheduler](GNU-Radio-Basic-Concepts#Block-Structure-and-the-Scheduler)
   - [VOLK](GNU-Radio-Basic-Concepts#Vector-Optimized-Library-of-Kernels)
   - [Message Passing and Metadata](GNU-Radio-Basic-Concepts#Message-Passing-and-Metadata)
+
 [Week2/3]
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
