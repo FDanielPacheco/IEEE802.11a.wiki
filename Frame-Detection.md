@@ -197,19 +197,22 @@ As noted in [1], the LTS-based estimate is more precise due to the larger sample
 
 ## GRC Implementation - Synchronization with STS and LTS
 
-The implementation of both of this functionalities and the previously mentioned detection of a packet starting and its
-correspondent tagging, is demonstrated in Fig. 5.
+The implementation of packet detection, tagging, coarse and fine CFO correction, and preamble removal is shown in Fig. 5, 
+following the architecture proposed by Bloessl *et al.* [2]. In this section, only the CFO correction and synchronization are mentioned.
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_sync.png" alt="grsync" width="900" height="auto" />
 
-Fig. 5. GRC implementation of the packet detection tagging, CFO correction, synchronization and preamble remover. 
+Fig. 5. GRC implementation of packet detection, CFO correction, synchronization, and preamble removal.
 
+
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_no_cfo.jpg" alt="constwtcfo" width="900" height="auto" />
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_cfo.jpg" alt="constwcfo" width="900" height="auto" />
 
 
 ## Reference
 
 [1] Sourour, Essam, Hussein El-Ghoroury, and Dale McNeill. “Frequency Offset Estimation and Correction in the IEEE 802.11a WLAN.” IEEE VTC 2004-Fall, vol. 7, 2004.
 
-[2] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
+[2] B. Bloessl, M. Segata, C. Sommer, and F. Dressler, “An IEEE 802.11a/g/p OFDM receiver for GNU radio,” in Proceedings of the Second Workshop on Software Radio Implementation Forum, 2013, pp. 9–16. doi: 10.1145/2491246.2491248. 
 
-[3] B. Bloessl, M. Segata, C. Sommer, and F. Dressler, “An IEEE 802.11a/g/p OFDM receiver for GNU radio,” in Proceedings of the Second Workshop on Software Radio Implementation Forum, 2013, pp. 9–16. doi: 10.1145/2491246.2491248. 
+[3] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
