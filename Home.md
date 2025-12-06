@@ -29,4 +29,4 @@ used in the IEEE 802.11a standard.
   - [Demodulation](Frame-Decoding#demodulation)
   - [Deinterleaving](Frame-Decoding#deinterleaving)
   - [Convolutional Decoding](Frame-Decoding#convolutional-decoding)
-  - [Descrambling]Frame-Decoding#(descrambling)
+  - [Descrambling](Frame-Decoding#(descrambling)
