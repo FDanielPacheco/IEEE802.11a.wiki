@@ -29,8 +29,8 @@ Fig. 1. GRC block diagram for symbol equalization and frame decoding
  
 
 ## Demodulation
-This stage maps the output samples of the FFT, corresponding to points in the IQ plane, into bits, as represented in the figure below.
-
+This stage maps the output samples of the FFT, corresponding to points in the IQ plane, into bits.
+In the follwoing figure it can be seen that to each symbol is associated a binary word, this is the 
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/Demodulation.jpg" alt="inputwaveform" width="900" height="auto" />
 
@@ -58,8 +58,8 @@ The deinterleaved bit sequence is sent to the Viterbi decoder, which uses soft b
 
 ## Descrambling
 
-At the transmitter side scrambling randomizes the bitstream to avoid long runs of 0s or 1s, which can cause timing and synchronization problems during transmission.
-At the receiver side the descrambler restores the original bit pattern.
+At the transmitter side scrambling randomizes the bitstream to avoid long runs of 0s or 1s, which can cause timing and synchronization problems during transmission. This task can be done with a XOR logic gate
+At the receiver side the descrambler the inverse operation is performed resulting in the original bit sequence.
 
 ## References 
 
