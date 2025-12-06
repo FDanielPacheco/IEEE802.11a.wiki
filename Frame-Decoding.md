@@ -65,7 +65,7 @@ the need for retransmission less critical.
 
 ## Convolutional Decoding
 
-The deinterleaved bit sequence is sent to the Viterbi decoder, which uses soft bits derived from the received constellation points,to decode the convolutional code and recover the most likely original bit sequence sent at the transmitter.
+The deinterleaved bit sequence is sent to the Viterbi decoder, which uses soft bits derived from the received constellation points, to decode the convolutional code and recover the most likely original bit sequence sent at the transmitter.
 
 ## Descrambling
 
