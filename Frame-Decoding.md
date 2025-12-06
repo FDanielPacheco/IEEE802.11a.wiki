@@ -1,3 +1,7 @@
+The previous blocks in the GRC flowgraph served to detect an incoming frame, correct it for hardware effect at the receiver, and synchronize the OFDM time symbol with the input of the FFT block. 
+During transmission of the signal, each subcarrier can be affected by different amplitude and phase shifts. The resulting symbol constellation
+will be rotated and the symbols rotated and distorted. 
+
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_decode.png" alt="inputwaveform" width="900" height="auto" />
  
 Fig. 1. GRC block diagram for symbol equalization and frame decoding
@@ -5,8 +9,7 @@ Fig. 1. GRC block diagram for symbol equalization and frame decoding
 ## Symbol Equalization 
 At the output of the FFT we receive a set of complex samples constituting the  (Q)uadrature and(I)n phase component of the symbol constellation.
 Unlike the previous the OFDM symbol, which was a time domain signal, the samples at the output of the FFT are in the frequency domain.
-Due to channel effects this samples must be corrected for those effects. To this end, pilot symbols are employed to estimate channel parameters
-such as attenuation and frequency offset.
+Pilot symbols are employed to estimate channel parameters such as attenuation and frequency offset.
 
 ## GRC - Equalization 
 
