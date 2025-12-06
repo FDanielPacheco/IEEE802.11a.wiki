@@ -10,17 +10,20 @@ used in the IEEE 802.11a standard.
   - [Real-Life Problems Solved](Brief-overview-of-OFDM#real-life-problems-solved)
   - [Why OFDM Is an Effective Solution](Brief-overview-of-OFDM#why-ofdm-is-an-effective-solution)
   - [OFDM Waveform](Brief-overview-of-OFDM#ofdm-waveform)
+  - [IEEE 802.11a/g OFDM Technical Specifications](Brief-overview-of-OFDM#ieee-80211-ofdm-technical-specifications)
 - [GNU Radio Basic Concepts](GNU-Radio-Basic-Concepts)
   - [GNU Radio Software Layers](GNU-Radio-Basic-Concepts#GNU-Radio-Software-Layers)
   - [Block Structure and the Scheduler](GNU-Radio-Basic-Concepts#Block-Structure-and-the-Scheduler)
   - [VOLK](GNU-Radio-Basic-Concepts#Vector-Optimized-Library-of-Kernels)
   - [Message Passing and Metadata](GNU-Radio-Basic-Concepts#Message-Passing-and-Metadata)
 
-[Week 2/3]
+[Week 2/3/4]
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
   - [Matched Filtering](Frame-Detection#matched-filtering)
+  - [GRC Implementation - Autocorrelator](Frame-Detection#grc-implementation---autocorrelator)
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
+  - [GRC Implementation - Synchronization with STS and LTS](Frame-Detection#grc-implementation---synchronization-with-sts-and-lts)
 
 [Week 4/5/6]
 - [Frame Decoding](Frame-Decoding)
