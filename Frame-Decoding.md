@@ -29,9 +29,10 @@ Fig. 1. GRC block diagram for symbol equalization and frame decoding
  
 
 ## Demodulation
-This stage maps the output samples of the FFT into points in the IQ plane corresponding to the 48 data subcarriers per OFDM symbol.
+This stage maps the output samples of the FFT, corresponding to points in the IQ plane, into bits, as represented in the figure below.
 
- 
+
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/Demodulation.jpg" alt="inputwaveform" width="900" height="auto" />
 
 Fig 2. Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
 
