@@ -24,9 +24,12 @@ used in the IEEE 802.11a standard.
  
 
 [Week4]
-- [Frame Decoding](Symbol)
+- [Frame Decoding](Symbol Equalization)
 
 [Week5]
-- [Frame Decoding](Frame-Decoding)
-[Week6]
+- [Frame Decoding](Demodulatiom)
+- [Frame Decoding](Deinterleaving)
 
+[Week6]
+- [Frame Decoding](Convolutional Decoding)
+- [Frame Decoding](Descrambling)
