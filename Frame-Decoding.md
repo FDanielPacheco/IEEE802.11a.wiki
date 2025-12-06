@@ -13,7 +13,7 @@ Pilot symbols are employed to estimate channel parameters such as attenuation an
 
 ## GRC - Equalization 
 
-The equalization procedure at after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
+The equalization procedure after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_FO.jpg" alt="inputwaveform" width="900" height="auto" />
 
