@@ -16,17 +16,20 @@ used in the IEEE 802.11a standard.
   - [VOLK](GNU-Radio-Basic-Concepts#Vector-Optimized-Library-of-Kernels)
   - [Message Passing and Metadata](GNU-Radio-Basic-Concepts#Message-Passing-and-Metadata)
 
-[Week2/3]
+[Week2]
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
   - [Matched Filtering](Frame-Detection#matched-filtering)
+[Week3]
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
  
 
-[Week4/5/6]
+[Week4]
 - [Frame Decoding](Frame-Decoding)
   - [Symbol Equalization](Frame-Decoding#symbol-equalization)
   - [Demodulation](Frame-Decoding#demodulation)
+[Week5]
   - [Deinterleaving](Frame-Decoding#deinterleaving)
   - [Convolutional Decoding](Frame-Decoding#convolutional-decoding)
+[Week6]
   - [Descrambling](Frame-Decoding#descrambling)
