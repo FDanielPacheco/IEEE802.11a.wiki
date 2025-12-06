@@ -16,8 +16,8 @@ Fig. 1. GRC 16-QAM plot of the received signal affected by local oscilattor mism
 
 Fig. 2. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (LMS) channel parameter estimate
 
-In Fig. 1 the equalization was performed using least squares (LS) estimate. It can be seen that the resulting constellation as a circular shape, a direct effect from the imperfect phase estimation and amplitude shift. On Fig. 2. the same OFDM symbols were estimated via the least mean square (LMS), resultins in a clear 
-difference in the constellation shape. Here the overlapping of the received symbols is considerably less thus resulting in a more efficient communications link. 
+In Fig. 1 the equalization was performed using least squares (LS) estimate. It can be seen that the resulting constellation as a circular shape, a direct effect from the imperfect phase estimation and amplitude shift. On Fig. 2. the same OFDM symbols were estimated via the least mean square (LMS), resulting in a clear 
+difference in the constellation shape. Here the overlapping of the received symbols is considerably less than in Fig. 1., thus resulting facilitating the decection process and resulting in a more efficient communications link.
 
 After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
