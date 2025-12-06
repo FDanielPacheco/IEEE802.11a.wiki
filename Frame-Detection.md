@@ -249,19 +249,21 @@ The decision to apply cross-correlation only on the LTF, rather than also on the
 
 ### Stream to Vector 
 
-Finally, before applying the FFT to the aligned symbols, its necessary to comvert the tagged stream with a length of 64 samples to a vector with the 
-same dimension, as demonstrated in Fig. 5. At this point, only a single OFDM symbol will be present in `work( )` funcitons inside further blocks.
+Finally, before applying the FFT to the time-aligned OFDM symbols, it is necessary to convert the tagged stream of 64 time-domain samples into a 64-dimensional vector, as illustrated in Fig. 5. At this stage of the receiver chain, each call to the `work()` function of subsequent blocks contains exactly one OFDM symbol, already stripped of its cyclic prefix.
+
+Given the detected frame-start index ($\mathcal{n}_p$), the (a)-th OFDM symbol (with $a = 0,1,2,\dots,N$) is extracted as:
 
 ```math
-\mathcal{\text{X}_{a}} = 
+\mathbf{X}_{a} = 
 \begin{bmatrix}
-  r'[ \mathcal{n}_p + (16 + 64 )\, a + 16 ]  \\
-  r'[ \mathcal{n}_p + (16 + 65 )\, a + 16 ]  \\
-  \vdots \\
-  r'[ \mathcal{n}_p + (16 + 127 )\, a + 16 ]  \\ 
-\end{bmatrix} 
-\in \Re^{64}, \quad a = 0, 1, 2, \dots, N
+r'[\mathcal{n}_p + 80a + 16] \\
+r'[\mathcal{n}_p + 80a + 17] \\
+\vdots \\
+r'[\mathcal{n}_p + 80a + 79] \\
+\end{bmatrix}
+\in \mathbb{C}^{64}.
 ```
+
 
 ## Reference
 
