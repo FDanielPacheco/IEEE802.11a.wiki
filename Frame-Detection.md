@@ -144,39 +144,36 @@ Below, we detail how the coarse CFO estimate is obtained, following the method a
 
 ### Coarse CFO Estimation using the STS
 
-The STS consists of ten consecutive and identical segments ( $S_i$ ), each containing 16 complex samples ( x_{i,j} ):
+The STS consists of ten consecutive and identical segments ($S_i$), each containing 16 complex samples ($x_{i,j}$):
 
 ```math
 S_i = \{x_{i,0}, x_{i,1}, \ldots, x_{i,15}\}, \quad i = 0,\ldots,9
 ```
 
-Since each 16-sample block repeats, every received sample repeats with a period of ( $N$=16 ).
-If a carrier frequency offset is present, the received signal can be expressed as:
+If a CFO is present, the received signal can be expressed as:
 
 ```math
-r[n] = x[n] e^{j\omega n},
+r[n] = x[n] \, \exp({j \, \Delta ω \, n}),
 ```
 
-where $\omega$ is the discrete-time frequency offset.
-Because the samples separated by 16 positions experience the same accumulated phase rotation, the phase difference between them is 
-constant and equal to ( 16$\omega$ ).
-
+where $\Delta \omega$ is the discrete-time frequency offset. Because the samples separated by 16 
+positions experience the same accumulated phase rotation, the phase difference between them is 
+constant and equal to (16 $\Delta \omega$).
 This periodic structure allows us to estimate the CFO by computing the autocorrelation of the received samples with a lag of 16:
 
 ```math
 \alpha_{ST}
-    = \arg\left(
-        \frac{1}{16}
-        \sum_{n=0}^{N-15} r[n] \, \overline{r[n+16]}
+    = \frac{1}{16} \, \arg\left(
+        \sum_{n=0}^{N-16-1} r[n]^* \, r[n+16]
       \right),
 ```
 
-where $N$ is the number of samples of the short preamble used for the estimate.
-The resulting value  \alpha_{ST} is proportional to the CFO and provides the coarse correction. 
+where $N$ is the number of samples of the STF used for the estimate.
+The resulting value  $\alpha_{ST}$ is proportional to the CFO and provides the coarse correction. 
 Each subsequent time-domain sample can then be corrected as:
 
 ```math
-r'[m] = r[m] e^{-jm\alpha_{ST}}.
+r'[n] = r[n] \, \exp(-j \, n \, \alpha_{ST}) = x[n] \, \exp({j \, \Delta ω \, n}) \, \exp(-j \, n \, \alpha_{ST})
 ```
 
 ### Fine CFO Estimation Using the LTS
@@ -188,12 +185,11 @@ Using the same principle as above, the phase accumulated over 64 samples yields:
 \alpha_{LT}
     = \frac{1}{64}
       \arg\left(
-        \sum_{n=0}^{63} r[n] \, \overline{r[n+64]}
+        \sum_{n=0}^{63} r[n]^* \, r[n+64]
       \right).
 ```
 
 This step refines the coarse estimate and compensates the residual CFO before channel estimation and equalization. 
-As noted in [1], the LTS-based estimate is more precise due to the larger sample separation.
 
 ## GRC Implementation - Synchronization with STS and LTS
 
@@ -204,11 +200,28 @@ following the architecture proposed by Bloessl *et al.* [2]. In this section, on
 
 Fig. 5. GRC implementation of packet detection, CFO correction, synchronization, and preamble removal.
 
+This implementation is composed of two blocks not native from the GRC, the `WiFi Sync Short` and the `WiFi Sync Long`. The former, 
+as previously mentioned for a proposed solution for the packet detection with the STF, check if the autocorrelation exceeds the 
+threshold, count how many consecutive samples remain above this threshold (Min Plateau), and once exceeds it, insert a stream tag 
+marking the start of a packet. Additionally, it computes the $\alpha_{ST}$ at the point where the stream was tagged, and goes from
+`SEARCH` to the `COPY` stage on a internal Finite State Machine (FSM).
 
+At this stage, it copies each input delayed sample to the output with the $r'$ correction. In early implementations by [2] the FSM,
+once at the `COPY` stage, would not search for existance of another packet being received while other is being received, which would
+leave the output neither being capable of receiving the previous and newly packets, making hard to process two consecutive close
+packets. However, the current 3.10 branch implementation also checks the autocorerlation while the FSM is the `COPY` stage.
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_no_cfo.jpg" alt="constwtcfo" width="900" height="auto" />
+
+Fig. 6. Constellation points with only coarse correction
+
+Fig.6 demonstrate the received constelation with just coarse correction, as expected the constelation has phase rotation requiring fine correction,
+before applying the FFT to the stream. This fine correction is done by the `WiFi Sync Long`. In order to detect the LTS, the block performs a
+cross-correlation between the stream outputed by the `WiFi Sync Short` and the LTS (see Table L-6 in [4]).
+
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_cfo.jpg" alt="constwcfo" width="900" height="auto" />
 
+Fig. 7. Constellation points with both coarse and fine correction.
 
 ## Reference
 
@@ -217,3 +230,5 @@ Fig. 5. GRC implementation of packet detection, CFO correction, synchronization,
 [2] B. Bloessl, M. Segata, C. Sommer, and F. Dressler, “An IEEE 802.11a/g/p OFDM receiver for GNU radio,” in Proceedings of the Second Workshop on Software Radio Implementation Forum, 2013, pp. 9–16. doi: 10.1145/2491246.2491248. 
 
 [3] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
+
+[4] "IEEE Standard for Information technology--Telecommunications and information exchange between systems Local and metropolitan area networks--Specific requirements Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications," in IEEE Std 802.11-2012 (Revision of IEEE Std 802.11-2007), pp.1-2793, 29 March 2012, doi: 10.1109/IEEESTD.2012.6178212.
