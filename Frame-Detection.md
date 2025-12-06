@@ -217,7 +217,14 @@ Fig. 6. Constellation points with only coarse correction
 
 Fig.6 demonstrate the received constelation with just coarse correction, as expected the constelation has phase rotation requiring fine correction,
 before applying the FFT to the stream. This fine correction is done by the `WiFi Sync Long`. In order to detect the LTS, the block performs a
-cross-correlation between the stream outputed by the `WiFi Sync Short` and the LTS (see Table L-6 in [4]).
+cross-correlation between the stream outputed by the `WiFi Sync Short` and the LTS (see Table L-6 in [4]), with a window 64 samples. The collected
+results are saved in a buffer with `sync length` size. We suggest the use of 320 samples, because this block also removes the preamble, and by giving
+it such a delay, the buffer can then remove the totality of the preamble before FFT, giving OFDM ortanogality.
+
+From this correlation window, the block finds the strongest peaks and searches for peak pairs spaced by 63, 64, or 65 samples, corresponding to 
+the two repeated LTS symbols. The best pair determines the frame start, and the phase difference between the peaks yields the fine CFO correction.
+After detecting the frame start, the block leaves `SYNC` and enters the `COPY` state. It begins forwarding samples from the delayed input
+to the output, starting at the estimated frame boundary, while inserting a `wifi_start` tag at the exact alignment point. 
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_cfo.jpg" alt="constwcfo" width="900" height="auto" />
 
