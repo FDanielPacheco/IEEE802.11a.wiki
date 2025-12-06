@@ -205,6 +205,7 @@ following the architecture proposed by Bloessl *et al.* [2]. In this section, on
 Fig. 5. GRC implementation of packet detection, CFO correction, synchronization, and preamble removal.
 
 
+
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_no_cfo.jpg" alt="constwtcfo" width="900" height="auto" />
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_cfo.jpg" alt="constwcfo" width="900" height="auto" />
 
