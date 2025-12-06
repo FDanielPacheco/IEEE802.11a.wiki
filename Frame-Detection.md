@@ -215,20 +215,38 @@ packets. However, the current 3.10 branch implementation also checks the autocor
 
 Fig. 6. Constellation points with only coarse correction
 
-Fig.6 demonstrate the received constelation with just coarse correction, as expected the constelation has phase rotation requiring fine correction,
-before applying the FFT to the stream. This fine correction is done by the `WiFi Sync Long`. In order to detect the LTS, the block performs a
-cross-correlation between the stream outputed by the `WiFi Sync Short` and the LTS (see Table L-6 in [4]), with a window 64 samples. The collected
-results are saved in a buffer with `sync length` size. We suggest the use of 320 samples, because this block also removes the preamble, and by giving
-it such a delay, the buffer can then remove the totality of the preamble before FFT, giving OFDM ortanogality.
+Fig. 6 illustrates the received constellation after applying only coarse CFO correction. As expected, a residual phase rotation is still present, indicating the necessity for fine CFO correction before the FFT stage. This fine correction is performed by the `WiFi Sync Long` block.
 
-From this correlation window, the block finds the strongest peaks and searches for peak pairs spaced by 63, 64, or 65 samples, corresponding to 
-the two repeated LTS symbols. The best pair determines the frame start, and the phase difference between the peaks yields the fine CFO correction.
-After detecting the frame start, the block leaves `SYNC` and enters the `COPY` state. It begins forwarding samples from the delayed input
-to the output, starting at the estimated frame boundary, while inserting a `wifi_start` tag at the exact alignment point. 
+To detect the LTS, the block computes a sliding cross-correlation between the input stream (already coarse-corrected and roughly aligned by `WiFi Sync Short`) and the known 64-sample LTS sequence (see Table L-6 in [4]). The correlation is evaluated over a 64-sample window, and the resulting metric is stored in an internal buffer of length equal to the parameter `sync length`. In practice we recommend a value of 320 samples, as this delay allows the block to discard the entire preamble before the FFT stage, thereby ensuring OFDM orthogonality.
+
+```math
+\mathcal{N}_p = \underset{n \in 0, \dots, N_{preamble}}{\text{argmax}_3} \, \sum_{i=0}^{63} \Big ( r'[n + i] \, \text{LTS}[i]^* \Big )
+```
+
+The block identifies the three strongest peaks in the correlation metric and then searches for pairs of peaks separated by 63, 64, or 65 samples, corresponding to the two repeated LTS symbols. The optimal pair provides an estimate of the frame start, while the phase difference between the peaks yields the fine CFO estimate.
+Once frame start is determined, the block transitions from the `SYNC` state to the `COPY` state. It begins forwarding samples from the delayed input path to the output, aligned such that the first forwarded sample corresponds exactly to the beginning of the OFDM payload. At this point a `wifi_start` tag is inserted. This alignment and fine CFO estimation result in a stable, non-rotating constellation, as shown in Fig. 7.
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/constelation_cfo.jpg" alt="constwcfo" width="900" height="auto" />
 
 Fig. 7. Constellation points with both coarse and fine correction.
+
+Once the strongest LTS peak is selected, the block also removes the entire preamble and segments the remaining stream into OFDM symbols. Each OFDM symbol consists of 80 samples, from which the 16-sample cyclic prefix is discarded, leaving the 64 samples used for the FFT. The start of the data section can be expressed as:
+
+```math
+\mathcal{n}_p = \text{max}(\mathcal{N}_p ) + 64
+```
+
+where the additional 64-sample offset corresponds to the gap between the LTS and the first data symbol (see Fig. 2 in the “Brief Overview of OFDM” section). The OFDM symbols are then extracted as:
+
+```math
+s = 
+( r'[ \mathcal{n}_p + 16 ], r'[ \mathcal{n}_p + 16 + 1 ], r'[ \mathcal{n}_p + 16 + 2 ], \dots, r'[ \mathcal{n}_p + 16 + 63 ]  ),
+( r'[ \mathcal{n}_p + (16 + 64) + 16 ], ( r'[ \mathcal{n}_p + (16 + 65) + 16 ], ... )
+...
+```
+
+The decision to apply cross-correlation only on the LTF, rather than also on the STF, is motivated by computational efficiency. Autocorrelation 
+(used in `WiFi Sync Short`) is significantly cheaper than cross-correlation and is sufficient for robust coarse synchronization and packet detection, as previously demonstrated. Moreover, the `WiFi Sync Long` block operates later in the processing chain, where samples are far more likely to belong to a valid packet rather than to noise, making cross-correlation both effective and efficient at this stage.
 
 ## Reference
 
