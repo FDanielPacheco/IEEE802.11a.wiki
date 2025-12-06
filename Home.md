@@ -23,13 +23,10 @@ used in the IEEE 802.11a standard.
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
  
 
-[Week4]
-- [Frame Decoding](Symbol Equalization)
-
-[Week5]
-- [Frame Decoding](Demodulatiom)
-- [Frame Decoding](Deinterleaving)
-
-[Week6]
-- [Frame Decoding](Convolutional Decoding)
-- [Frame Decoding](Descrambling)
+[Week4/5/6]
+- [Frame Decoding](Frame-Decoding)
+  - [Symbol Equalization](Frame-Decoding#symbol-equalization)
+  - [Demodulation](Frame-Decoding#demodulation)
+  - [Deinterleaving](Frame-Decoding#deinterleaving)
+  - [Convolutional Decoding](Frame-Decoding#convolutional-decoding)
+  - [Descrambling]Frame-Decoding#(descrambling)
