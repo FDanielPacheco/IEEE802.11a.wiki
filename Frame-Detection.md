@@ -240,8 +240,8 @@ where the additional 64-sample offset corresponds to the gap between the LTS and
 
 ```math
 s = 
-( r'[ \mathcal{n}_p + 16 ], r'[ \mathcal{n}_p + 16 + 1 ], r'[ \mathcal{n}_p + 16 + 2 ], \dots, r'[ \mathcal{n}_p + 16 + 63 ]  ),
-( r'[ \mathcal{n}_p + (16 + 64) + 16 ], ( r'[ \mathcal{n}_p + (16 + 65) + 16 ], ... ) ...
+\Big( r'[ \mathcal{n}_p + 16 ], r'[ \mathcal{n}_p + 16 + 1 ], r'[ \mathcal{n}_p + 16 + 2 ], \dots, r'[ \mathcal{n}_p + 16 + 63 ]  \Big),
+\Big( r'[ \mathcal{n}_p + (16 + 64) + 16 ], r'[ \mathcal{n}_p + (16 + 65) + 16 ], ... \Big) ...
 ```
 
 The decision to apply cross-correlation only on the LTF, rather than also on the STF, is motivated by computational efficiency. Autocorrelation 
