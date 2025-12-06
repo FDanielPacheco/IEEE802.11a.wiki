@@ -20,6 +20,7 @@ used in the IEEE 802.11a standard.
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
   - [Matched Filtering](Frame-Detection#matched-filtering)
+
 [Week3]
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
  
@@ -28,8 +29,10 @@ used in the IEEE 802.11a standard.
 - [Frame Decoding](Frame-Decoding)
   - [Symbol Equalization](Frame-Decoding#symbol-equalization)
   - [Demodulation](Frame-Decoding#demodulation)
+
 [Week5]
   - [Deinterleaving](Frame-Decoding#deinterleaving)
   - [Convolutional Decoding](Frame-Decoding#convolutional-decoding)
+
 [Week6]
   - [Descrambling](Frame-Decoding#descrambling)
