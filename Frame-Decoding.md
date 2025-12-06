@@ -15,11 +15,11 @@ Pilot symbols are employed to estimate channel parameters such as attenuation an
 
 The equalization procedure at after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
 
-<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_LO.jpg.jpg" alt="inputwaveform" width="900" height="auto" />
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_FO.jpg" alt="inputwaveform" width="900" height="auto" />
 
 Fig. 2. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
 
-<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LMS_and_LO.jpg.jpg" alt="inputwaveform" width="900" height="auto" />
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LMS_and_FO.jpg" alt="inputwaveform" width="900" height="auto" />
 
 Fig. 3. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (LMS) channel parameter estimate
 
