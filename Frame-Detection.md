@@ -247,6 +247,22 @@ s =
 The decision to apply cross-correlation only on the LTF, rather than also on the STF, is motivated by computational efficiency. Autocorrelation 
 (used in `WiFi Sync Short`) is significantly cheaper than cross-correlation and is sufficient for robust coarse synchronization and packet detection, as previously demonstrated. Moreover, the `WiFi Sync Long` block operates later in the processing chain, where samples are far more likely to belong to a valid packet rather than to noise, making cross-correlation both effective and efficient at this stage.
 
+### Stream to Vector 
+
+Finally, before applying the FFT to the aligned symbols, its necessary to comvert the tagged stream with a length of 64 samples to a vector with the 
+same dimension, as demonstrated in Fig. 5. At this point, only a single OFDM symbol will be present in `work( )` funcitons inside further blocks.
+
+```math
+\mathcal{\text{X}_{a}} = 
+\begin{bmatrix}
+  r'[ \mathcal{n}_p + (16 + 64 )\, a + 16 ]  \\
+  r'[ \mathcal{n}_p + (16 + 65 )\, a + 16 ]  \\
+  \vdots \\
+  r'[ \mathcal{n}_p + (16 + 127 )\, a + 16 ]  \\ 
+\end{bmatrix} 
+\in \Re^{64}, \quad a = 0, 1, 2, \dots, N
+```
+
 ## Reference
 
 [1] Sourour, Essam, Hussein El-Ghoroury, and Dale McNeill. “Frequency Offset Estimation and Correction in the IEEE 802.11a WLAN.” IEEE VTC 2004-Fall, vol. 7, 2004.
