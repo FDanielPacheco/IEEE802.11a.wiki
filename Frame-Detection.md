@@ -254,7 +254,7 @@ Finally, before applying the FFT to the time-aligned OFDM symbols, it is necessa
 Given the detected frame-start index ($\mathcal{n}_p$), the (a)-th OFDM symbol (with $a = 0,1,2,\dots,N$) is extracted as:
 
 ```math
-\mathbf{X}_{a} = 
+\textbf{X}_{a} = 
 \begin{bmatrix}
 r'[\mathcal{n}_p + 80a + 16] \\
 r'[\mathcal{n}_p + 80a + 17] \\
