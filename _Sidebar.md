@@ -27,4 +27,6 @@
   - [WiFi Mapper](Transmitter-Data-Link-Layer#wifi-mapper)
   - [Tagged Stream Mux](Transmitter-Data-Link-Layer#tagged-stream-mux)
 - [Transmitter - Physical Layer](Transmitter-Physical-Layer)
+  - [OFDM Carrier Allocator](Transmitter-Physical-Layer#ofdm-carrier-allocator)
+  - [OFDM Cyclic Prefixer](Transmitter-Physical-Layer#ofdm-cyclic-prefixer)
 - [Channel](Channel)
