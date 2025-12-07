@@ -26,19 +26,6 @@ where  $L_1$ and $L_2$ refer to the two LTS. Then each subcarrier $i$ is scaled 
 ```
 effectively compensating for the channel gain.
 
-Next pilot symbols are used to estimate the residual frequency offset which as the effect of rotating the symbol constellation
-The offset is calculated as follows: 
-
-``` math
-   \theta_n = \angle\sum_{[-21,-7,7,21]}X^{*(n)}[i]\, P^{(n)}[i] \,H[i]
-```
-where $n$ refers to the nth OFDM symbol and $i$ refer to tpilot subcarrier indices.
-
-Then final corrected symbol is:
-
-``` math
-     Y[i] = \frac{X[i]}{H[i]}e^{j \theta_n} : \, i \in [-26, 26],
-```
 
 ## GRC - Equalization 
 
