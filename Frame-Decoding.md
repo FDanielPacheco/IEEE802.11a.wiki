@@ -37,7 +37,7 @@ where $n$ refers to the nth OFDM symbol and $i$ refer to tpilot subcarrier indic
 Then final corrected symbol is:
 
 ``` math
-     Y[i] = \frac{X[i]}{H[i]}e^{j \theta_n}
+     Y[i] = \frac{X[i]}{H[i]}e^{j \theta_n} : \, i \in [-26, 26],
 ```
 
 ## GRC - Equalization 
