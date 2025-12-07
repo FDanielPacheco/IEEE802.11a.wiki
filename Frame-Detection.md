@@ -264,6 +264,17 @@ r'[ \mathcal{n}_p + (16 + 127 )\, a + 16 ] \\
 \in \mathbb{C}^{64}.
 ```
 
+## Phase Offset Correction
+
+After symbol timing synchronization and coarse/fine CFO correction, the received OFDM symbols may still exhibit a 
+residual phase rotation. This rotation is introduced by several practical impairments as previously mentioned, however
+since both coarse/fine CFO correction was performed, here a small residual CFO is expected.
+Because this residual phase error is linear with subcarrier index, it appears as a rotation in the constellation after 
+the FFT. Such distortion must be removed prior to demodulation to avoid symbol decision errors, especially for higher-order modulations (16-QAM, 64-QAM).
+
+IEEE 802.11a/g corrects this residual phase using the four pilot subcarriers (located at indices -21, -7, 7, 21).
+These pilots are transmitted with known BPSK symbols whose sign changes deterministically from symbol to symbol according to the standard.
+
 
 ## Reference
 
