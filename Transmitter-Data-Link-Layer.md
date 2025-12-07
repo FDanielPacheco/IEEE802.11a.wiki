@@ -156,6 +156,8 @@ The resulting tagged streams are forwarded to the PHY layer.
 
 The upper pipeline, containing the packet header generator, produces a tagged stream holding the header (via `ieee802_11.signal_field().formatter()`). This header is converted from bytes to modulation symbols and, as before, passed to a `Tagged Stream Mux` whose length tag is named `packet_len`.
 
+## Tagged Stream Mux
+
 This block merges multiple tagged streams into a single continuous output stream. It accepts N input streams, each marked with packet boundaries via length tags. The block outputs packets sequentially and generates a new length tag representing the sum of the input lengths. Because the original per-stream length tags are no longer meaningful after merging, they are removed. All other metadata tags are propagated unchanged and remain associated with their corresponding items.
 
 In scenarios where a tag must remain on the first item of the output packet, the block supports designating one input port whose head-position tags should be preserved. The constructor parameters configure the block, including the `itemsize` (bytes per item) and the `length tag name` (packet_len), ensuring consistent packet boundary information in the combined stream.
