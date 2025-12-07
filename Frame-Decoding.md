@@ -61,10 +61,13 @@ The GNU radio block the performs this operations is represented below:
 
 
 ## Demodulation
-This stage maps the output samples of the FFT, corresponding to points in the IQ plane, into bits.
-In the follwoing figure it can be seen that to each symbol is associated a binary word, this is the 
-
+ This stage maps the output samples of the FFT, corresponding to points in the IQ plane, into bits as shown in the figure below.
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/Demodulation.jpg" alt="inputwaveform" width="900" height="auto" />
+The equalizaed FFT output symbols, corresponding to 48  data subcarriers are demodulated per OFDM symbol. each symbols represents from 1 up to 6 bits depending on the modulation type. Each symbol get converted to bits using a nearest neighbour decision.
+
+ 
+<img width="343" height="18" alt="image" src="https://github.com/user-attachments/assets/37aaedd8-af46-4a64-a23a-afb52d25db92" />
+
 
 Fig 3. Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
 
