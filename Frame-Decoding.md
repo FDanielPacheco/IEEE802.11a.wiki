@@ -34,6 +34,12 @@ The offset is calculated as follows:
 ```
 where $n$ refers to the nth OFDM symbol and $i$ refer to tpilot subcarrier indices.
 
+Then final corrected symbol is:
+
+``` math
+     Y[i] = \frac{X[i]}{H[i]}e^{j \theta_n}
+```
+
 ## GRC - Equalization 
 
 The equalization procedure after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
