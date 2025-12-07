@@ -1,0 +1,3 @@
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_channel.png" alt="transmitter" width="900" height="auto" />
+
+Fig. 1. GRC implementation of an AWGN channel with multipath, including independent transmitter and receiver oscillator frequencies. By enabling the additional blocks, the system can also operate with an external SDR as the input and/or output device, or alternatively replay previously recorded measurements from a file.
