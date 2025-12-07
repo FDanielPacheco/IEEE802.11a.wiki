@@ -274,8 +274,38 @@ the FFT. Such distortion must be removed prior to demodulation to avoid symbol d
 
 IEEE 802.11a/g corrects this residual phase using the four pilot subcarriers (located at indices -21, -7, 7, 21).
 These pilots are transmitted with known BPSK symbols whose sign changes deterministically from symbol to symbol 
-according to the Table L-21 in [4].
+according to the Table L-21 in [4]. Below is the code implementation:
 
+```C
+  for( int i = 0; i < 64; i++ ) 
+    current_symbol[i] *= exp( gr_complex( 0,
+      2 * M_PI * d_current_symbol * 80 *
+      (d_epsilon0 + d_er) * (i - 32) / 64)
+    );
+
+  gr_complex p = equalizer::base::POLARITY[
+    (d_current_symbol - 2) % 127
+  ];
+
+  double beta;
+  if( d_current_symbol < 2){
+    beta = arg( 
+       current_symbol[11] - 
+       current_symbol[25] + 
+       current_symbol[39] +
+       current_symbol[53]
+    );
+  else 
+    beta = arg(
+      (current_symbol[11] * p) + 
+      (current_symbol[39] * p) +
+      (current_symbol[25] * p) + 
+      (current_symbol[53] * -p)
+    );
+
+  for( int i = 0; i < 64; i++ ) 
+    current_symbol[i] *= exp( gr_complex(0, -beta ) );
+ ```
 
 ## Reference
 
