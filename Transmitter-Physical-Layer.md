@@ -1,37 +1,40 @@
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_transmitter_phy.png" alt="transmitter_phy" width="1100" height="auto" />
 
-Fig. 1. GRC implementation of the IEEE 802.11a/g physical link layer of the transmitter.
+Fig. 1. GRC implementation of the IEEE 802.11a/g physical layer of the transmitter.
 
-The physical layer of the IEEE 802.11 a/g transmitter starts by receiving the tagged symbols and applying the `OFDM Carrier Allocator` as seen in Fig. 1,
-followed by the IFFT and finally the addition of the `OFDM Cyclic Prefixer`. Additionally, its amplitude is decreased and `Packet Pad2` is used before transmitting the symbols over the air.
+The physical layer of the IEEE 802.11a/g transmitter begins by receiving the tagged modulation symbols from the MAC layer. These symbols are first processed by the `OFDM Carrier Allocator`, then transformed into the time domain by an IFFT block, and finally passed through the `OFDM Cyclic Prefixer`. Before transmission over the air, the symbol amplitude is adjusted, and the Packet Pad2 block ensures proper alignment of the stream. This pipeline ensures that each OFDM symbol is properly formatted for transmission while preserving timing and metadata.
 
 ## OFDM Carrier Allocator
 
-This block converts a stream of complex scalar modulation symbols into frequency-domain OFDM symbols suitable for transmission. Each output OFDM symbol is represented as a vector of length equal to the `FFT length` field, ready to be processed by an IFFT block to generate the time-domain waveform. In addition to mapping data symbols to carriers, the block supports the insertion of pilot symbols at specific subcarriers, enabling channel estimation and tracking at the receiver. 
+The OFDM Carrier Allocator converts a stream of complex scalar modulation symbols into frequency-domain OFDM symbols suitable for transmission. Each output symbol is represented as a vector of length equal to the FFT length, ready to be processed by an IFFT block to generate the time-domain waveform. The block also supports the insertion of pilot symbols at specific subcarriers, which are essential for channel estimation and tracking at the receiver.
 
-Carrier indexing follows the convention where index 0 corresponds to the DC carrier, which should not be allocated. Carriers below DC can be indexed negatively or with high positive numbers, with index -1 and the maximum index both identifying the subcarrier immediately below DC.
-The block propagates tags from input symbols to the corresponding OFDM symbol, preserving metadata across the frequency-domain mapping. 
+Carrier indexing follows the standard convention: index 0 corresponds to the DC carrier, which is not allocated. Carriers below DC can be indexed negatively or with high positive numbers, with index -1 and the maximum index both identifying the subcarrier immediately below DC. The block preserves tags from input symbols, maintaining the metadata alignment through the frequency-domain mapping.
 
-The block parameter fields are as follows, based on [techinical specifications](Brief-overview-of-OFDM#ieee-80211-ofdm-technical-specifications).
-- FFT Length: 64, because the IEEE 802.11a/g symbol without considering the cyclic prefix has 64 samples at a 20 MHz sampling frequency.
-- Ocupied Carriers: (list(range(-26, -21)) + list(range(-20, -7)) + list(range(-6, 0)) + list(range(1, 7)) + list(range(8, 21)) +list( range(22, 27)),)
-- Pilot Carriers: ((-21, -7, 7, 21), )
+The main parameters of the block, according to IEEE 802.11a/g specifications, are:
 
-The rest of the parameters, pilot symbols and sync words, can be better visualized to their dimensions in the correspondent tables in the document [3].
+* FFT Length: 64, corresponding to the number of samples per OFDM symbol (excluding the cyclic prefix) at a 20 MHz sampling rate.
+* Occupied Carriers: (-26 to -22, -20 to -8, -6 to -1, 1 to 6, 8 to 20, 22 to 26)
+* Pilot Carriers: (-21, -7, 7, 21)
 
-## OFDM Cyclic Prefixer 
+Additional parameters, including pilot symbols and sync words, are detailed in tables provided in reference [3].
 
-DM symbols that have already been transformed into the time domain by an IFFT block. The cyclic prefix replicates the last CP Length samples of each OFDM symbol and prepends them to the symbol, creating a guard interval that mitigates inter-symbol interference caused by multipath propagation. Pulse shaping is applied using a raised cosine filter, smoothing symbol transitions and reducing out-of-band spectral leakage.
+## OFDM Cyclic Prefixer
 
-The input to the block is a stream of time-domain OFDM symbols, optionally grouped as entire frames. When processing complete frames, a Length Tag Key must be specified; this tag indicates the number of OFDM symbols within the frame. The output is a continuous stream of scalar complex symbols, each including the cyclic prefix and the pulse-shaped waveform. If the roll off parameter is greater than zero, the final OFDM symbol in a frame is followed by the pulse shaping delay line, ensuring the entire frame is properly shaped for transmission.
+The OFDM Cyclic Prefixer operates on time-domain OFDM symbols generated by the IFFT. It prepends a cyclic prefix by replicating the last CP Length samples of each symbol, creating a guard interval that mitigates inter-symbol interference from multipath propagation. Pulse shaping is applied using a raised cosine filter, smoothing transitions between symbols and reducing out-of-band emissions.
 
-Key parameters of the block include FFT length, which defines the length of the OFDM symbols, CP Length, specifying the number of samples to use for the cyclic prefix, and roll off. This sets the length of the pulse shaping flanks in samples. Roll off is sometimes expressed as a percentage of the FFT length, calculated as:
+The input to the block is a stream of time-domain OFDM symbols, optionally grouped as entire frames. When processing complete frames, a Length Tag Key must be specified to indicate the number of OFDM symbols in each frame. The output is a continuous stream of scalar complex symbols, including both the cyclic prefix and the pulse-shaped waveform. If the roll-off parameter is nonzero, the final OFDM symbol is followed by the pulse shaping delay line, ensuring proper shaping for the entire frame.
+
+Key parameters include:
+
+* FFT Length: defines the OFDM symbol length (64 samples for IEEE 802.11a/g).
+* CP Length: number of samples used for the cyclic prefix (16 samples, giving 80 samples total per symbol).
+* Roll-off: length of the raised cosine filter flanks in samples, sometimes expressed as a percentage of the FFT length:
 
 ```math
- \beta(\%) = \frac{\beta(\text{samples})}{\text{FFT Length}} \, 100.
+\beta(\%) = \frac{\beta(\text{samples})}{\text{FFT Length}} \times 100
 ```
 
-For the IEEE 802.11a/g the FFT length is set to 64 samples, and the cyclic prefix to 16 samples, totalizing with the 80 samples per OFDM symbol, as previously mentioned in the receiver. For the roll off, a value of 2% is used.
+For IEEE 802.11a/g, a roll-off value of 2% is commonly used.
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/outputwaveform.jpeg" alt="out" width="1100" height="auto" />
 
