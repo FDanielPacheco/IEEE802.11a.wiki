@@ -8,9 +8,10 @@ will be rotated and the symbols received might cross over  decision boundaries, 
 Fig. 1. GRC block diagram for symbol equalization and frame decoding
 
 ## Symbol Equalization 
-At the output of the FFT we receive a set of complex samples constituting the  (Q)uadrature and(I)n phase component of the symbol constellation.
+At the output of the FFT we receive a set of complex samples constituting the  (Q)uadrature and (I)n phase component of the symbol constellation.
 Unlike the previous the OFDM symbol, which was a time domain signal, the samples at the output of the FFT are in the frequency domain.
 Pilot symbols are employed to estimate channel parameters such as attenuation and frequency offset.
+
 
 ## GRC - Equalization 
 
