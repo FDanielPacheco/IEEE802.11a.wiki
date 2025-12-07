@@ -32,3 +32,7 @@ used in the IEEE 802.11a standard.
   - [Deinterleaving](Frame-Decoding#deinterleaving)
   - [Convolutional Decoding](Frame-Decoding#convolutional-decoding)
   - [Descrambling](Frame-Decoding#descrambling)
+
+[Week 6]
+- [Transmitter](Transmitter)
+- [Channel](Channel)
