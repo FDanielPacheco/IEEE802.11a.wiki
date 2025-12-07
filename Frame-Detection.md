@@ -273,7 +273,8 @@ Because this residual phase error is linear with subcarrier index, it appears as
 the FFT. Such distortion must be removed prior to demodulation to avoid symbol decision errors, especially for higher-order modulations (16-QAM, 64-QAM).
 
 IEEE 802.11a/g corrects this residual phase using the four pilot subcarriers (located at indices -21, -7, 7, 21).
-These pilots are transmitted with known BPSK symbols whose sign changes deterministically from symbol to symbol according to the standard.
+These pilots are transmitted with known BPSK symbols whose sign changes deterministically from symbol to symbol 
+according to the Table L-21 in [4].
 
 
 ## Reference
