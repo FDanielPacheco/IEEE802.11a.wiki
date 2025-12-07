@@ -34,5 +34,10 @@ used in the IEEE 802.11a standard.
   - [Descrambling](Frame-Decoding#descrambling)
 
 [Week 6]
-- [Transmitter](Transmitter)
+- [Transmitter - Data Link Layer](Transmitter-Data-Link-Layer)
+  - [Message Strobe](Transmitter-Data-Link-Layer#message-strobe)
+  - [WiFi MAC](Transmitter-Data-Link-Layer#wifi-mac)
+  - [WiFi Mapper](Transmitter-Data-Link-Layer#wifi-mapper)
+  - [Tagged Stream Mux](Transmitter-Data-Link-Layer#tagged-stream-mux)
+- [Transmitter - Physical Layer](Transmitter-Physical-Layer)
 - [Channel](Channel)
