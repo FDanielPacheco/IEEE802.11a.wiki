@@ -74,14 +74,14 @@ To improve spectral properties and prevent extended sequences of identical bits,
 S(x) = x^7 + x^4 + 1 
 ```
 
-There are ( 2^7 = 128 ) possible scrambler states. The transmitter selects one pseudo-randomly. Because the first seven bits of the Service Field are zero, the receiver can deduce the initial LFSR state using a lookup table. This ensures a synchronized scrambler/descrambler pair across the link.
+There are ($2^7 = 128$) possible scrambler states. The transmitter selects one pseudo-randomly. Because the first seven bits of the Service Field are zero, the receiver can deduce the initial LFSR state using a lookup table. This ensures a synchronized scrambler/descrambler pair across the link.
 
 ### Convolutional Encoding and Puncturing
 
-The scrambled bits are encoded with the IEEE 802.11a/g rate-1/2 convolutional encoder, defined by a constraint length ( $K = 7$ ) and generator polynomials:
+The scrambled bits are encoded with the IEEE 802.11a/g rate-1/2 convolutional encoder, defined by a constraint length ($K = 7$) and generator polynomials:
 
-* ( $G_0 = 133_8$ )
-* ( $G_1 = 171_8$ )
+* ($G_0 = 133_8$)
+* ($G_1 = 171_8$)
 
 Higher coding rates (2/3, 3/4) are achieved through standardized puncturing patterns that remove selected encoder outputs to increase spectral efficiency.
 
@@ -121,13 +121,13 @@ Interleaving combats frequency-selective fading and burst errors. The interleave
 The coded bitstream is notionally written row-wise into a matrix and read column-wise. For 802.11a/g, the matrix has:
 
 * NCOL = 16 columns
-* NROW = ( $3 \times \mathrm{NBPSC}$ ) rows
+* NROW = ($3 \times \mathrm{NBPSC}$) rows
 
 Let:
 
-* ( k ) – index of bit before interleaving
-* ( i ) – index after the first permutation
-* ( j ) – index after the second permutation
+* (k) – index of bit before interleaving
+* (i) – index after the first permutation
+* (j) – index after the second permutation
 
 First permutation (frequency-diversity spreading):
 
