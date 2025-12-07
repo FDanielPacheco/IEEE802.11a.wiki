@@ -307,6 +307,8 @@ according to the Table L-21 in [4]. Below is the code implementation:
     current_symbol[i] *= exp( gr_complex(0, -beta ) );
  ```
 
+List 1. Code snippet of the `Wifi Frame Equalizer` block for the implementation of the phase correction using the pilot subcarriers, [_frame_equalizer_impl.cc_](https://github.com/bastibl/gr-ieee802-11/blob/maint-3.10/lib/frame_equalizer_impl.cc).
+
 ## Reference
 
 [1] Sourour, Essam, Hussein El-Ghoroury, and Dale McNeill. “Frequency Offset Estimation and Correction in the IEEE 802.11a WLAN.” IEEE VTC 2004-Fall, vol. 7, 2004.
