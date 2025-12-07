@@ -168,3 +168,7 @@ In scenarios where a tag must remain on the first item of the output packet, the
 [1] B. Bloessl, M. Segata, C. Sommer, and F. Dressler, “An IEEE 802.11a/g/p OFDM receiver for GNU radio,” in Proceedings of the Second Workshop on Software Radio Implementation Forum, 2013, pp. 9–16. doi: 10.1145/2491246.2491248. 
 
 [2] B. Bloessl, M. Segata, C. Sommer and F. Dressler, "Towards an Open Source IEEE 802.11p stack: A full SDR-based transceiver in GNU Radio," 2013 IEEE Vehicular Networking Conference, Boston, MA, USA, 2013, pp. 143-149, doi: 10.1109/VNC.2013.6737601.
+
+[3] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
+
+[4] GNU Radio, Accessed: Dec. 4, 2025. [Online]. Available: https://wiki.gnuradio.org/index.php/Tutorials
