@@ -3,7 +3,7 @@ The previous blocks in the GRC flowgraph served to detect an incoming frame, cor
 During transmission of the signal, each subcarrier can be affected by different amplitude and phase shifts. The resulting symbol constellation
 will be rotated and the symbols received might cross over  decision boundaries, affecting the subsequent demodulation process. 
 
-<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_decode.png" alt="inputwaveform" width="900" height="auto" />
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_decode.png" alt="inputwaveform" width="1200" height="auto"   />
  
 Fig. 1. GRC block diagram for symbol equalization and frame decoding
 
@@ -20,7 +20,9 @@ First the channel gain $H$ is estimated using the two Long Training Sequences (L
 ``` math
      H[i] = \frac{1}{2} \Big(L_1[i] + L_2[i]\Big) \, L[i] \, : \, i \in [-26, 26],
 ```
+
 where  $L_1$ and $L_2$ refer to the two LTS. Then each subcarrier $i$ is scaled by the factor $ \frac{1}{H[i]}$ resulting in:
+
 ``` math
      Y[i] = \frac{X[i]}{H[i]}  : \, i \in [-26, 26],
 ```
@@ -31,7 +33,7 @@ effectively compensating for the channel gain.
 
 The equalization procedure after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
 
-<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_FO.jpg" alt="inputwaveform" width="900" height="auto" />
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_FO.jpg" alt="inputwaveform" width="900" height="auto"  />
 
 Fig. 2. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
 
@@ -48,15 +50,68 @@ The GNU radio block the performs this operations is represented below:
 
 
 ## Demodulation
+
  This stage maps the output samples of the FFT, corresponding to points in the IQ plane, into bits as shown in the figure below.
-<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/Demodulation.jpg" alt="inputwaveform" width="900" height="auto" />
-The equalizaed FFT output symbols, corresponding to 48  data subcarriers are demodulated per OFDM symbol. each symbols represents from 1 up to 6 bits depending on the modulation type. Each symbol get converted to bits using a nearest neighbour decision.
 
- 
-<img width="343" height="18" alt="image" src="https://github.com/user-attachments/assets/37aaedd8-af46-4a64-a23a-afb52d25db92" />
-
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/Demodulation.jpg" alt="inputwaveform" width="500" height="auto" />
 
 Fig 3. Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
+
+The equalizaed FFT output symbols, corresponding to 48  data subcarriers are demodulated per OFDM symbol. each symbols represents from 1 up to 6 bits depending on the modulation type. Each symbol get converted to bits using a nearest neighbour decision.
+
+```c
+gr_complex pilot[4];
+
+if(n < 2) {
+  pilot[0] =  in[11];
+  pilot[1] = -in[25];
+  pilot[2] =  in[39];
+  pilot[3] =  in[53];
+} else {
+  gr_complex p = POLARITY[(n - 2) % 127];
+  pilot[0] = in[11] *  p;
+  pilot[1] = in[25] *  p;
+  pilot[2] = in[39] *  p;
+  pilot[3] = in[53] * -p;
+}
+
+gr_complex avg = (pilot[0] + pilot[1] + pilot[2] + pilot[3]) / gr_complex(4, 0);
+
+for(int i = 0; i < 64; i++) {
+  gr_complex H;
+  if(i <= 11)
+    H = gr_complex((11-i) / 11.0, 0) * avg      + gr_complex( i     / 11.0, 0) * pilot[0];
+  else 
+  if(i <= 25)
+    H = gr_complex((25-i) / 14.0, 0) * pilot[0] + gr_complex((i-11) / 14.0, 0) * pilot[1];
+  else 
+  if(i <= 39)
+    H = gr_complex((39-i) / 14.0, 0) * pilot[1] + gr_complex((i-25) / 14.0, 0) * pilot[2];
+  else  
+  if(i <= 53)
+    H = gr_complex((53-i) / 14.0, 0) * pilot[2] + gr_complex((i-39) / 14.0, 0) * pilot[3];
+  else
+  H = gr_complex((64-i) / 11.0, 0) * pilot[3] + gr_complex((i-53) / 11.0, 0) * avg;
+
+if(n == 0) 
+  d_H[i] = H;
+else
+  d_H[i] = gr_complex(1-alpha, 0) * d_H[i] + gr_complex(alpha, 0) * H;
+
+int c = 0;
+for(int i = 0; i < 64; i++) {
+  if( (i == 11) || (i == 25) || (i == 32) || (i == 39) || (i == 53) || (i < 6) || ( i > 58))
+    continue; 
+  else {
+    symbols[c] = in[i] / d_H[i];
+    bits[c] = mod->decision_maker(&symbols[c]);
+    c++;  
+  }
+}
+```
+
+List 1. Code snippet from the `Wifi Frame Equalizer` choses and applies the demodulation according to the user specification [_comb.cc_](https://github.com/bastibl/gr-ieee802-11/blob/maint-3.7/lib/equalizer/comb.cc).
+
 
 ## Deinterleaving
 To prevent the effect of burst errors, which tend to affect bits in close proximity, the data bits are interleaved at the transmitter.
@@ -77,6 +132,7 @@ Fig 5. Data sequence received and with burst errors
 <img width="627" height="52" alt="image" src="https://github.com/user-attachments/assets/5de781d4-5309-4e3d-918a-12530ff7631a" />
 
 Fig 6. Data sequence after deinterleaving
+
 It can be seen that the received sequence, before deinterleaving, as sequence of bits which were corrupted during transmission. 
 
 After deinterleaving the each symbol as exactly one corrupted bit, this facilitates the error correction procedure, at the transmitter making
