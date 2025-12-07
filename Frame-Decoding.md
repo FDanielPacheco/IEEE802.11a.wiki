@@ -7,12 +7,25 @@ will be rotated and the symbols received might cross over  decision boundaries, 
  
 Fig. 1. GRC block diagram for symbol equalization and frame decoding
 
-## Symbol Equalization 
-At the output of the FFT we receive a set of complex samples constituting the  (Q)uadrature and (I)n phase component of the symbol constellation.
-Unlike the previous the OFDM symbol, which was a time domain signal, the samples at the output of the FFT are in the frequency domain.
-Pilot symbols are employed to estimate channel parameters such as attenuation and frequency offset.
+The WiFi Frame Equalizer block performs several tasks. First, it carries out OFDM equalization: the receiver estimates the channel response using the pilot subcarriers, whose transmitted values are known in advance. Because these pilots have constant amplitude, the equalizer assumes BPSK or QPSK-style pilot constellations. Using this channel estimate, the receiver then corrects (equalizes) all subsequent OFDM data symbols.
 
+After the FFT stage, the receiver obtains a set of complex samples representing the in-phase (I) and quadrature (Q) components of the symbol constellation. Unlike the earlier OFDM waveform, which existed in the time domain, these complex samples are now in the frequency domain—one sample per subcarrier.
 
+Pilot subcarriers are used here as reference points: by comparing the received pilot values to their known transmitted values, the receiver can determine how the channel has distorted the signal (e.g., attenuation, phase rotation, or frequency offset). This information is then applied to equalize the data subcarriers.
+
+The equalization procedure is explained next. 
+
+First the channel gain $H$ is estimated using the two Long Training Sequences (LTS) as in the following expression 
+
+``` math
+     H[i] = \frac{1}{2} \Big(L_1[i] + L_2[i]\Big) \, L[i] \, : \, i \in [-26, 26],
+```
+where  $L_1$ and $L_2$ refer to the two LTS. Then each subcarrier $i$ is scaled by the factor $ \frac{1}{H[i]}$ resulting in:
+``` math
+     Y[i] = \frac{X[i]}{H[i]}  : \, i \in [-26, 26],
+```
+effectively compensating for the channel gain.
+The resulting constellation
 ## GRC - Equalization 
 
 The equalization procedure after the FFT has a dramatic effect on the received constellations. Two illustrative examples are shown next.
