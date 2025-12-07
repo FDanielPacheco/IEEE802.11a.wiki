@@ -1,7 +1,7 @@
 The previous blocks in the GRC flowgraph served to detect an incoming frame, correct it for hardware effect at the receiver, and synchronize the OFDM time symbol with the input of the FFT block. 
 
 During transmission of the signal, each subcarrier can be affected by different amplitude and phase shifts. The resulting symbol constellation
-will be rotated and the symbols received might cross over its decision boundary, affecting the detection process. 
+will be rotated and the symbols received might cross over  decision boundaries, affecting the subsequent decoding process. 
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/gr_decode.png" alt="inputwaveform" width="900" height="auto" />
  
