@@ -35,14 +35,19 @@ The equalization procedure after the FFT has a dramatic effect on the received c
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LS_and_FO.jpg" alt="inputwaveform" width="900" height="auto"  />
 
-Fig. 2. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
+Fig. 2.GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
+
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_CombF_FO.jpg" alt="inputwaveform" width="900" height="auto"  />
+
+Fig. 3. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with Comb filter channel parameter estimate
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LMS_and_FO.jpg" alt="inputwaveform" width="900" height="auto" />
 
-Fig. 3. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (LMS) channel parameter estimate
+Fig. 4. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least square (LS) channel parameter estimate
 
-In Fig. 2 the equalization was performed using least squares (LS) estimate. It can be seen that the resulting constellation as a circular shape, a direct effect from the imperfect phase estimation and amplitude shift. On Fig. 3. the same OFDM symbols were estimated via the least mean square (LMS), resulting in a clear 
-difference in the constellation shape. Here the overlapping of the received symbols is considerably less than in Fig. 2., thus resulting facilitating the decection process and resulting in a more efficient communications link.
+
+In Fig. 2 the equalization was performed using least squares (LS) estimate. It can be seen that the resulting constellation as a circular shape, a direct effect from the imperfect phase estimation and amplitude shift. On Fig. 3. the same OFDM symbols were estimated via the comb filter, resulting in a clear 
+difference in the constellation shape. Here the overlapping of the received symbols is considerably less than in Fig. 2. In Fig. 4 the differnce is even greater than in Fig. 2 and Fig. 3. Here the received symbols do not overlap decision boundaries, thus facilitating the decection process and resulting in a more efficient communications link.
 
 After the symbol constellation has been received and equalized in magnitude and phase we must extract the bit values from the constellations symbols.
 This stage is done in four main parts : demodulation, deinterleaving, convulotional decoding and descrambling.
@@ -55,7 +60,7 @@ The GNU radio block the performs this operations is represented below:
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/Demodulation.jpg" alt="inputwaveform" width="500" height="auto" />
 
-Fig 3. Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
+Fig 5. Symbol constellation for BPSK (up left), QPSK (down left) and 16-QAM (right)
 
 The equalizaed FFT output symbols, corresponding to 48  data subcarriers are demodulated per OFDM symbol. each symbols represents from 1 up to 6 bits depending on the modulation type. Each symbol get converted to bits using a nearest neighbour decision.
 
@@ -123,15 +128,15 @@ Each symbol is color coded and containes exactly four bits.
 
 <img width="611" height="46" alt="image" src="https://github.com/user-attachments/assets/1f71c71a-b712-455a-a113-e70cb0bb02e0" />
 
-Fig 4. Data sequence before interleaving
+Fig 6. Data sequence before interleaving
 
 <img width="617" height="52" alt="image" src="https://github.com/user-attachments/assets/11cbd80f-3442-4750-af6c-4c54ba1942e5" />
 
-Fig 5. Data sequence received and with burst errors
+Fig 7. Data sequence received and with burst errors
 
 <img width="627" height="52" alt="image" src="https://github.com/user-attachments/assets/5de781d4-5309-4e3d-918a-12530ff7631a" />
 
-Fig 6. Data sequence after deinterleaving
+Fig 8. Data sequence after deinterleaving
 
 It can be seen that the received sequence, before deinterleaving, as sequence of bits which were corrupted during transmission. 
 
