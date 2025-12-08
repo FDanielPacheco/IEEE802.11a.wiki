@@ -172,3 +172,6 @@ In scenarios where a tag must remain on the first item of the output packet, the
 [3] J. Shi and OpenOFDM Project Contributors, "OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder." Accessed: Dec. 4, 2025. [Online]. Available: https://openofdm.readthedocs.io/en/latest/overview.html
 
 [4] GNU Radio, Accessed: Dec. 4, 2025. [Online]. Available: https://wiki.gnuradio.org/index.php/Tutorials
+
+[5] "IEEE Standard for Information technology--Telecommunications and information exchange between systems Local and metropolitan area networks--Specific requirements Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications," in IEEE Std 802.11-2012 (Revision of IEEE Std 802.11-2007), pp.1-2793, 29 March 2012, doi: 10.1109/IEEESTD.2012.6178212.
+
