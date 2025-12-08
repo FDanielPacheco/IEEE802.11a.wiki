@@ -19,9 +19,7 @@ H[i] = \frac{1}{2} \left(L_1[i] + L_2[i]\right), \quad i \in [-26, 26]
 where ($L_1$) and ($L_2$) correspond to the received LTS symbols. Each subcarrier is then scaled by the factor (1 / $H[i]$):
 
 ```math
-[
 Y[i] = \frac{X[i]}{H[i]}, \quad i \in [-26, 26]
-]
 ```
 
 effectively compensating for the channel gain.
