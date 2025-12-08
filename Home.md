@@ -27,11 +27,12 @@ used in the IEEE 802.11a standard.
 
 [Week 4/5/6]
 - [Frame Decoding](Frame-Decoding)
-  - [Symbol Equalization](Frame-Decoding#symbol-equalization)
+  - [WiFi Frame Equalizer Block](Frame-Decoding#wifi-frame-equalizer-block)
   - [Demodulation](Frame-Decoding#demodulation)
   - [Deinterleaving](Frame-Decoding#deinterleaving)
   - [Convolutional Decoding](Frame-Decoding#convolutional-decoding)
   - [Descrambling](Frame-Decoding#descrambling)
+  - [Frame Fields and OFDM MAC](Frame-Decoding#frame-fields-and-ofdm-mac)
 
 [Week 6]
 - [Transmitter - Data Link Layer](Transmitter-Data-Link-Layer)
