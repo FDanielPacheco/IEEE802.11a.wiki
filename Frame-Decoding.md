@@ -10,13 +10,13 @@ The WiFi Frame Equalizer block performs OFDM symbol equalization, among other fu
 
 After the FFT stage, the receiver has a set of complex samples representing in-phase (I) and quadrature (Q) components for each subcarrier. These samples are now in the frequency domain, unlike the original time-domain OFDM waveform. Pilot subcarriers serve as reference points, allowing the receiver to measure the channel-induced distortions and apply corrections to the data subcarriers.
 
-The channel gain (H[i]) is typically estimated using the two LTS:
+The channel gain ($H[i]$) is typically estimated using the two LTS:
 
 ```math
 H[i] = \frac{1}{2} \left(L_1[i] + L_2[i]\right), \quad i \in [-26, 26]
 ```
 
-where (L_1) and (L_2) correspond to the received LTS symbols. Each subcarrier is then scaled by the factor (1 / H[i]):
+where ($L_1$) and ($L_2$) correspond to the received LTS symbols. Each subcarrier is then scaled by the factor (1 / $H[i]$):
 
 ```math
 [
