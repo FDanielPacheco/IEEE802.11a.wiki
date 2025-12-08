@@ -76,13 +76,13 @@ The deinterleaving process involves two permutations to reverse the transmitter 
 Second permutation reversal:
 
 ```math
-i = s \, \lfloor \frac{j}{s} \rfloor + \big( j + \lfloor N_{COL} \, \frac{j}{N_{CBPS}} \rfloor \big) \, \text{mod} \; s
+i = s \, \Big\lfloor \frac{j}{s} \Big\rfloor + \Big( j + \Big\lfloor N_{COL} \, \frac{j}{N_{CBPS}} \Big\rfloor \Big) \, \text{mod} \; s
 ```
 
 First permutation reversal:
 
 ```math
-k = \text{N}_{COL} \, i - (\text{N}_{CBPS} - 1) \, \lfloor \frac{i}{\text{N}_{ROW}} \rfloor
+k = \text{N}_{COL} \, i - \Big(\text{N}_{CBPS} - 1\Big) \, \Big\lfloor \frac{i}{\text{N}_{ROW}} \Big\rfloor
 ```
 
 Here, (NCBPS) is the number of coded bits per OFDM symbol, (NCOL) and (NROW) are interleaver dimensions, and (s) depends on the modulation type. These permutations ensure that bits affected by burst errors are separated before convolutional decoding.
