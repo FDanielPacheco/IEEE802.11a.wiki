@@ -118,6 +118,14 @@ The receiver uses fields from the IEEE 802.11 MAC frame, including the Frame Con
 
 The Signal field is crucial because it carries the modulation type, coding rate, and frame length, encoded with BPSK 1/2 modulation and error correction to ensure predictable and reliable decoding due to is binary property.
 
+## Wireshark 
+
+After OFDM equalization and MAC decoding, the received WiFi frames are parsed using the `WiFi Parse MAC` block. The parsed frames are then sent to the `Wireshark Connector` block, which assembles the packet data into the standard Wireshark format. Finally, the data can be saved to disk through a `File Sink` block, allowing for offline analysis and application of various metrics on previously captured transmissions. This setup enables detailed inspection of frame contents, timing, and protocol behavior, supporting both debugging and performance evaluation of the OFDM receiver.
+
+<img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/wireshark.png" width="900" height="auto" />
+
+Fig. 9. Wireshark output showing the decoded packets captured by the flowgraph.
+
 ## References
 
 [1] J. Shi and OpenOFDM Project Contributors, *OpenOFDM: Synthesizable, Modular Verilog Implementation of 802.11 OFDM Decoder*, Accessed: Dec. 4, 2025. [Online]. Available: [https://openofdm.readthedocs.io/en/latest/overview.html](https://openofdm.readthedocs.io/en/latest/overview.html)
