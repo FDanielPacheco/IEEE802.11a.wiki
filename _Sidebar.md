@@ -16,7 +16,6 @@
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
   - [GRC Implementation - Synchronization with STS and LTS](Frame-Detection#grc-implementation---synchronization-with-sts-and-lts)
 - [Frame Decoding](Frame-Decoding)
-- [Frame Decoding](Frame-Decoding)
   - [WiFi Frame Equalizer Block](Frame-Decoding#wifi-frame-equalizer-block)
   - [Demodulation](Frame-Decoding#demodulation)
   - [Deinterleaving](Frame-Decoding#deinterleaving)
