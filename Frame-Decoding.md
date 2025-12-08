@@ -43,7 +43,7 @@ Fig. 3. GRC 16-QAM plot of the received signal affected by local oscilattor mism
 
 <img src="https://github.com/FDanielPacheco/IEEE802.11a/blob/main/assets/OutputPDU_LMS_and_FO.jpg" alt="inputwaveform" width="900" height="auto" />
 
-Fig. 4. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (MLS) channel parameter estimate
+Fig. 4. GRC 16-QAM plot of the received signal affected by local oscilattor mismatch with least mean square (LMS) channel parameter estimate
 
 
 In Fig. 2 the equalization was performed using least squares (LS) estimate. It can be seen that the resulting constellation as a circular shape, a direct effect from the imperfect phase estimation and amplitude shift. On Fig. 3. the same OFDM symbols were estimated via the comb filter, resulting in a clear 
