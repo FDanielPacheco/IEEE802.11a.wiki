@@ -5,7 +5,6 @@ used in the GNU Radio module implemented in this repository. It
 also includes a brief theoretical background on the OFDM technique
 used in the IEEE 802.11a standard.
 
-[Week 1]
 - [Brief overview of OFDM](Brief-overview-of-OFDM)
   - [Real-Life Problems Solved](Brief-overview-of-OFDM#real-life-problems-solved)
   - [Why OFDM Is an Effective Solution](Brief-overview-of-OFDM#why-ofdm-is-an-effective-solution)
@@ -17,7 +16,6 @@ used in the IEEE 802.11a standard.
   - [VOLK](GNU-Radio-Basic-Concepts#Vector-Optimized-Library-of-Kernels)
   - [Message Passing and Metadata](GNU-Radio-Basic-Concepts#Message-Passing-and-Metadata)
 
-[Week 2/3/4]
 - [Frame Detection](Frame-Detection)
   - [Autocorrelation](Frame-Detection#autocorrelation)
   - [Matched Filtering](Frame-Detection#matched-filtering)
@@ -25,7 +23,6 @@ used in the IEEE 802.11a standard.
   - [Frequency Offset Correction](Frame-Detection#matched-filtering)
   - [GRC Implementation - Synchronization with STS and LTS](Frame-Detection#grc-implementation---synchronization-with-sts-and-lts)
 
-[Week 4/5/6]
 - [Frame Decoding](Frame-Decoding)
   - [WiFi Frame Equalizer Block](Frame-Decoding#wifi-frame-equalizer-block)
   - [Demodulation](Frame-Decoding#demodulation)
@@ -35,7 +32,6 @@ used in the IEEE 802.11a standard.
   - [Frame Fields and OFDM MAC](Frame-Decoding#frame-fields-and-ofdm-mac)
   - [Wireshark](Frame-Decoding#wireshark)
 
-[Week 6]
 - [Transmitter - Data Link Layer](Transmitter-Data-Link-Layer)
   - [Message Strobe](Transmitter-Data-Link-Layer#message-strobe)
   - [WiFi MAC](Transmitter-Data-Link-Layer#wifi-mac)
